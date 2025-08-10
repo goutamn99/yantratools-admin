@@ -1,0 +1,226 @@
+<div class="col-lg-6 col-lg-offset-3">
+  <div class="panel">
+      <div class="panel-heading">
+          <h3 class="panel-title">Role Information</h3>
+      </div>
+      <form class="form-horizontal" method="POST" #roleAdd="ngForm" (ngSubmit)="saveRole(formData)">
+          <div class="panel-body">
+              <div class="form-group">
+                  <label class="col-sm-3 control-label" for="name">Name</label>
+                  <div class="col-sm-9">
+                      <input type="text" placeholder="Name" id="name" name="name" class="form-control" [(ngModel)]="formData.name">
+                  </div>
+              </div>
+              <div class="panel-heading">
+                  <h3 class="panel-title">Permissions</h3>
+              </div>
+              <div class="form-group">
+                  <label class="col-sm-3 control-label" for="banner"></label>
+                  <div class="col-sm-9">
+                      <div class="row">
+                          <div class="col-sm-10">
+                              <label class="control-label">Products</label>
+                          </div>
+                          <div class="col-sm-2">
+                              <label class="switch">
+                                  <input type="checkbox" name="permissions" class="form-control demo-sw" value="1" (change)="getPermissions($event)" [checked]="checkForPermission(1)">
+                                  <span class="slider round"></span>
+                              </label>
+                          </div>
+                      </div>
+                      <div class="row">
+                          <div class="col-sm-10">
+                              <label class="control-label">Flash Deal</label>
+                          </div>
+                          <div class="col-sm-2">
+                              <label class="switch">
+                                  <input type="checkbox" name="permissions" class="form-control demo-sw" value="2" (change)="getPermissions($event)" [checked]="checkForPermission(2)">
+                                  <span class="slider round"></span>
+                              </label>
+                          </div>
+                      </div>
+                      <div class="row">
+                          <div class="col-sm-10">
+                              <label class="control-label">Orders</label>
+                          </div>
+                          <div class="col-sm-2">
+                              <label class="switch">
+                                  <input type="checkbox" name="permissions" class="form-control demo-sw" value="3" (change)="getPermissions($event)" [checked]="checkForPermission(3)">
+                                  <span class="slider round"></span>
+                              </label>
+                          </div>
+                      </div>
+                      <div class="row">
+                          <div class="col-sm-10">
+                              <label class="control-label">Sales</label>
+                          </div>
+                          <div class="col-sm-2">
+                              <label class="switch">
+                                  <input type="checkbox" name="permissions" class="form-control demo-sw" value="4" (change)="getPermissions($event)" [checked]="checkForPermission(4)">
+                                  <span class="slider round"></span>
+                              </label>
+                          </div>
+                      </div>
+                      <div class="row">
+                          <div class="col-sm-10">
+                              <label class="control-label">Sellers</label>
+                          </div>
+                          <div class="col-sm-2">
+                              <label class="switch">
+                                  <input type="checkbox" name="permissions" class="form-control demo-sw" value="5" (change)="getPermissions($event)" [checked]="checkForPermission(5)">
+                                  <span class="slider round"></span>
+                              </label>
+                          </div>
+                      </div>
+                      <div class="row">
+                          <div class="col-sm-10">
+                              <label class="control-label">Customers</label>
+                          </div>
+                          <div class="col-sm-2">
+                              <label class="switch">
+                                  <input type="checkbox" name="permissions" class="form-control demo-sw" value="6" (change)="getPermissions($event)" [checked]="checkForPermission(6)">
+                                  <span class="slider round"></span>
+                              </label>
+                          </div>
+                      </div>
+                      <div class="row">
+                          <div class="col-sm-10">
+                              <label class="control-label">Conversations</label>
+                          </div>
+                          <div class="col-sm-2">
+                              <label class="switch">
+                                  <input type="checkbox" name="permissions" class="form-control demo-sw" value="16" (change)="getPermissions($event)" [checked]="checkForPermission(16)">
+                                  <span class="slider round"></span>
+                              </label>
+                          </div>
+                      </div>
+                      <div class="row">
+                          <div class="col-sm-10">
+                              <label class="control-label">Reports</label>
+                          </div>
+                          <div class="col-sm-2">
+                              <label class="switch">
+                                  <input type="checkbox" name="permissions" class="form-control demo-sw" value="17" (change)="getPermissions($event)" [checked]="checkForPermission(17)">
+                                  <span class="slider round"></span>
+                              </label>
+                          </div>
+                      </div>
+                      <div class="row">
+                          <div class="col-sm-10">
+                              <label class="control-label">Messaging</label>
+                          </div>
+                          <div class="col-sm-2">
+                              <label class="switch">
+                                  <input type="checkbox" name="permissions" class="form-control demo-sw" value="7" (change)="getPermissions($event)" [checked]="checkForPermission(7)">
+                                  <span class="slider round"></span>
+                              </label>
+                          </div>
+                      </div>
+                      <div class="row">
+                          <div class="col-sm-10">
+                              <label class="control-label">Business Settings</label>
+                          </div>
+                          <div class="col-sm-2">
+                              <label class="switch">
+                                  <input type="checkbox" name="permissions" class="form-control demo-sw" value="8" (change)="getPermissions($event)" [checked]="checkForPermission(8)">
+                                  <span class="slider round"></span>
+                              </label>
+                          </div>
+                      </div>
+                      <div class="row">
+                          <div class="col-sm-10">
+                              <label class="control-label">Frontend Settings</label>
+                          </div>
+                          <div class="col-sm-2">
+                              <label class="switch">
+                                  <input type="checkbox" name="permissions" class="form-control demo-sw" value="9" (change)="getPermissions($event)" [checked]="checkForPermission(9)">
+                                  <span class="slider round"></span>
+                              </label>
+                          </div>
+                      </div>
+                      <div class="row">
+                          <div class="col-sm-10">
+                              <label class="control-label">Staffs</label>
+                          </div>
+                          <div class="col-sm-2">
+                              <label class="switch">
+                                  <input type="checkbox" name="permissions" class="form-control demo-sw" value="10" (change)="getPermissions($event)" [checked]="checkForPermission(10)">
+                                  <span class="slider round"></span>
+                              </label>
+                          </div>
+                      </div>
+                      <div class="row">
+                          <div class="col-sm-10">
+                              <label class="control-label">SEO Setting</label>
+                          </div>
+                          <div class="col-sm-2">
+                              <label class="switch">
+                                  <input type="checkbox" name="permissions" class="form-control demo-sw" value="11" (change)="getPermissions($event)" [checked]="checkForPermission(11)">
+                                  <span class="slider round"></span>
+                              </label>
+                          </div>
+                      </div>
+                      <div class="row">
+                          <div class="col-sm-10">
+                              <label class="control-label">E-commerce Setup</label>
+                          </div>
+                          <div class="col-sm-2">
+                              <label class="switch">
+                                  <input type="checkbox" name="permissions" class="form-control demo-sw" value="12" (change)="getPermissions($event)" [checked]="checkForPermission(12)">
+                                  <span class="slider round"></span>
+                              </label>
+                          </div>
+                      </div>
+                      <div class="row">
+                          <div class="col-sm-10">
+                              <label class="control-label">Support Ticket</label>
+                          </div>
+                          <div class="col-sm-2">
+                              <label class="switch">
+                                  <input type="checkbox" name="permissions" class="form-control demo-sw" value="13" (change)="getPermissions($event)" [checked]="checkForPermission(13)">
+                                  <span class="slider round"></span>
+                              </label>
+                          </div>
+                      </div>
+                      <div class="row">
+                          <div class="col-sm-10">
+                              <label class="control-label">Pickup Point Order</label>
+                          </div>
+                          <div class="col-sm-2">
+                              <label class="switch">
+                                  <input type="checkbox" name="permissions" class="form-control demo-sw" value="14" (change)="getPermissions($event)" [checked]="checkForPermission(14)">
+                                  <span class="slider round"></span>
+                              </label>
+                          </div>
+                      </div>
+                      <div class="row">
+                          <div class="col-sm-10">
+                              <label class="control-label">Addon Manager</label>
+                          </div>
+                          <div class="col-sm-2">
+                              <label class="switch">
+                                  <input type="checkbox" name="permissions" class="form-control demo-sw" value="15" (change)="getPermissions($event)" [checked]="checkForPermission(15)">
+                                  <span class="slider round"></span>
+                              </label>
+                          </div>
+                      </div>
+                      <div class="row">
+                          <div class="col-sm-10">
+                              <label class="control-label">Model callback Data</label>
+                          </div>
+                          <div class="col-sm-2">
+                              <label class="switch">
+                                  <input type="checkbox" name="permissions" class="form-control demo-sw" value="18" (change)="getPermissions($event)" [checked]="checkForPermission(18)">
+                                  <span class="slider round"></span>
+                              </label>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          <div class="panel-footer text-right">
+              <button class="btn btn-purple" type="submit">Save</button>
+          </div>
+      </form>
+  </div>
+</div>

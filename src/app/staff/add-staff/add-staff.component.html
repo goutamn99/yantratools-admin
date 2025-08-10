@@ -1,0 +1,48 @@
+<div class="col-lg-6 col-lg-offset-3">
+  <div class="panel">
+      <div class="panel-heading">
+          <h3 class="panel-title">Staff Information</h3>
+      </div>
+
+      <form class="form-horizontal" method="POST" #staffForm="ngForm" (ngSubmit)="saveStaff(formData)">
+          <div class="panel-body">
+              <div class="form-group">
+                  <label class="col-sm-3 control-label" for="name">Name</label>
+                  <div class="col-sm-9">
+                      <input type="text" placeholder="Name" id="name" name="name" [(ngModel)]="formData.name" class="form-control" >
+                  </div>
+              </div>
+              <div class="form-group">
+                  <label class="col-sm-3 control-label" for="email">Email</label>
+                  <div class="col-sm-9">
+                      <input type="text" placeholder="Email" id="email" name="email" [(ngModel)]="formData.email" class="form-control">
+                  </div>
+              </div>
+              <div class="form-group">
+                  <label class="col-sm-3 control-label" for="mobile">Phone</label>
+                  <div class="col-sm-9">
+                      <input type="text" placeholder="Phone" id="mobile" name="mobile" [(ngModel)]="formData.phone" class="form-control">
+                  </div>
+              </div>
+              <div class="form-group">
+                  <label class="col-sm-3 control-label" for="password">Password</label>
+                  <div class="col-sm-9">
+                      <input type="password" placeholder="Password" id="password" name="password" [(ngModel)]="formData.password" class="form-control">
+                  </div>
+              </div>
+              <div class="form-group">
+                  <label class="col-sm-3 control-label" for="name">Role</label>
+                  <div class="col-sm-9">
+                      <select name="role_id" class="form-control" [(ngModel)]="formData.role_id">
+                        <option value="undefined">Select Role</option>
+                          <option *ngFor="let role of roleList" value="{{role.role_id}}">{{role.name}}</option>
+                      </select>
+                  </div>
+              </div>
+          </div>
+          <div class="panel-footer text-right">
+              <button class="btn btn-purple" type="submit">Save</button>
+          </div>
+      </form>
+  </div>
+</div>

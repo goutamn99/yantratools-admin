@@ -1,0 +1,19 @@
+<app-spinner></app-spinner>
+<div id="container" class="effect aside-float aside-bright mainnav-lg" *ngIf="router.url != '/'">
+   <app-admin-nav></app-admin-nav>
+
+  <div class="boxed">
+      <div id="content-container">
+          <div id="page-content">
+
+              <!-- @yield('content') -->
+              <router-outlet></router-outlet>
+
+          </div>
+      </div>
+  </div>
+
+  <app-admin-side-nav></app-admin-side-nav>
+  <!-- <app-admin-footer></app-admin-footer> -->
+</div>
+<router-outlet *ngIf="router.url == '/'"></router-outlet>

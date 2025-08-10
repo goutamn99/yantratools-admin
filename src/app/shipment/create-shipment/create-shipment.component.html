@@ -1,0 +1,221 @@
+<div class="row">
+    <div class="col-lg-8 col-lg-offset-2">
+        <div class="panel">
+            <div class="panel-heading bord-btm">
+                <h3 class="panel-title">Create Shipment for Order #{{orderData?.order?.code}}</h3>
+            </div>
+
+            <div class="panel-body">
+                <h4 class="mb-3">Order Details</h4>
+                <table class="table table-bordered">
+                    <tbody>
+                        <tr>
+                            <th>Order ID</th>
+                            <td>{{orderData?.order?.code}}</td>
+                        </tr>
+                        <tr>
+                            <th>Shipping Address</th>
+                            <td>{{ orderData?.order?.paredAddress?.address }}</td>
+                        </tr>
+                        <tr>
+                            <th>Products</th>
+                            <td>
+                                <ul class="list-unstyled">
+                                    <li *ngFor="let product of orderData?.orderDetail">
+                                        {{ product?.products[0]?.name }} (x{{ product?.quantity }})
+                                    </li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Total Amount</th>
+                            <td>
+                               {{formatPrice(orderData?.order?.grand_total)}}
+                            </td>
+                        </tr>
+                        <tr *ngIf="orderData?.order?.p_mode == 3">
+                            <th>COD charges</th>
+                            <td>
+                               {{formatPrice(orderData?.order?.cod_charges)}}
+                            </td>
+                        </tr>
+                        <ng-container *ngIf="orderData?.order?.p_mode==2">
+                        <tr>
+                            <th>Paid Amount</th>
+                            <td>
+                                {{formatPrice(orderData?.order?.advance_payment)}}
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Balanced Amount</th>
+                            <td>
+                                {{formatPrice(orderData?.order?.rest_payment)}}
+                            </td>
+                        </tr>
+                    </ng-container>
+                    </tbody>
+                </table>
+            </div>
+  
+            <form class="form-horizontal" #shipment="ngForm" name="shipementForm" (ngSubmit)="shipment.valid && createShipment(formData)">
+                <div class="panel-body">
+                    <!-- Shipment Category -->
+                    <div class="form-group">
+                        <label class="col-sm-3 control-label">Shipment Category</label>
+                        <div class="col-sm-9">
+                            <select name="shipment_category" class="form-control" [(ngModel)]="formData.shipment_category" required #shipmentCategory="ngModel">
+                                <option value="undefined">Select Category</option>
+                                <option value="b2c">B2C</option>
+                                <option value="b2b">B2B</option>
+                            </select>
+                            <div class="text-danger" *ngIf="shipment.submitted && shipmentCategory.errors?.['required']">
+                                Shipment Category is required
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-sm-3 control-label">Pickup Location</label>
+                        <div class="col-sm-9">
+                            <select name="pickup_location" class="form-control" [(ngModel)]="formData.pickup_location" required #pickupLocation="ngModel">
+                                <option value="undefined">Select Pickup Location</option>
+                                <option *ngFor="let warehouse of warehouseList" value="{{warehouse.warehouseId}}">
+                                   {{warehouse.contactPersonName}},{{warehouse.addressLine1}},{{warehouse.addressCity}},{{warehouse.addressState}},{{warehouse.pincode}},{{warehouse.contactNumber}}
+                                </option>
+                            </select>
+                            <div class="text-danger" *ngIf="shipment.submitted && pickupLocation.errors?.['required']">
+                                Pickup location is required
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-sm-3 control-label">Return Location</label>
+                        <div class="col-sm-9">
+                            <select name="rto_location" class="form-control" [(ngModel)]="formData.rto_location" required #rtoLocation="ngModel">
+                                <option value="undefined">Select Return Location</option>
+                                <option *ngFor="let warehouse of warehouseList" value="{{warehouse.warehouseId}}">
+                                   {{warehouse.contactPersonName}},{{warehouse.addressLine1}},{{warehouse.addressCity}},{{warehouse.addressState}},{{warehouse.pincode}},{{warehouse.contactNumber}}
+                                </option>
+                            </select>
+                            <div class="text-danger" *ngIf="shipment.submitted && rtoLocation.errors?.['required']">
+                                Return location is required
+                            </div>
+                        </div>
+                    </div>
+
+            
+                    <div class="form-group">
+                        <label class="col-sm-3 control-label">Split Order (Select if you want to split)</label>
+                        <div class="col-sm-9">
+                            <select name="split_number" class="form-control" [(ngModel)]="formData.split_number" (change)="changeSplit($event)">
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                            </select>
+                          
+                        </div>
+                    </div>
+            
+                    <ng-container *ngIf="formData.split_number == 1">
+                                 <!-- Length -->
+                    <div class="form-group">
+                        <label class="col-sm-3 control-label">Length</label>
+                        <div class="col-sm-9">
+                            <input type="number" class="form-control" name="box_length" [(ngModel)]="formData.box_length" required min="1" #boxLength="ngModel">
+                            <div class="text-danger" *ngIf="shipment.submitted && boxLength.errors?.['required'] || boxLength.errors?.['min']">
+                                Length is required and greater than 1
+                            </div>
+                        </div>
+                    </div>
+            
+                    <!-- Width -->
+                    <div class="form-group">
+                        <label class="col-sm-3 control-label">Width</label>
+                        <div class="col-sm-9">
+                            <input type="number" class="form-control" name="box_width" [(ngModel)]="formData.box_width" required min="1" #boxWidth="ngModel">
+                            <div class="text-danger" *ngIf="shipment.submitted && boxWidth.errors?.['required'] || boxWidth.errors?.['min']">
+                                Width is required and greater than 1
+                            </div>
+                        </div>
+                    </div>
+            
+                    <!-- Height -->
+                    <div class="form-group">
+                        <label class="col-sm-3 control-label">Height</label>
+                        <div class="col-sm-9">
+                            <input type="number" class="form-control" name="box_height" [(ngModel)]="formData.box_height" required min="1" #boxHeight="ngModel">
+                            <div class="text-danger" *ngIf="shipment.submitted && boxHeight.errors?.['required'] || boxHeight.errors?.['min']">
+                                Height is required and greater than 1
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-3 control-label">Dead Weight</label>
+                        <div class="col-sm-9">
+                            <input type="number" class="form-control" name="box_dead_weight" [(ngModel)]="formData.box_dead_weight" required min="1" #deadweight="ngModel">
+                            <div class="text-danger" *ngIf="shipment.submitted && deadweight.errors?.['required'] || deadweight.errors?.['min']">
+                                Weight is required and greater than 1
+                            </div>
+                        </div>
+                    </div>
+            
+                    </ng-container>
+
+                    <ng-container *ngIf="formData.split_number > 1">
+                        <div *ngFor="let item of dimensionList; let i = index">
+                            <label>Package-{{i+1}}</label>
+                        <div class="form-group">
+                            <div class="col-sm-3">
+                                <input type="number" class="form-control" name="box_length{{i}}" [(ngModel)]="item.length" placeholder="Length" required min="1" #boxLength="ngModel">
+                                <div class="text-danger" *ngIf="shipment.submitted && boxLength.errors?.['required'] || boxLength.errors?.['min']">
+                                    Length is required and greater than 1
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <input type="number" class="form-control" name="box_width{{i}}" [(ngModel)]="item.width" placeholder="width" required min="1" #boxWidth="ngModel">
+                                <div class="text-danger" *ngIf="shipment.submitted && boxWidth.errors?.['required'] || boxWidth.errors?.['min']">
+                                    Width is required and greater than 1
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <input type="number" class="form-control" name="box_height{{i}}" [(ngModel)]="item.height" placeholder="Height" required min="1" #boxHeight="ngModel">
+                                <div class="text-danger" *ngIf="shipment.submitted && boxHeight.errors?.['required'] || boxHeight.errors?.['min']">
+                                    Height is required and greater than 1
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <input type="number" class="form-control" name="box_dead_weight{{i}}" [(ngModel)]="item.weight" placeholder="Weight" required min="1" #deadweight="ngModel">
+                                <div class="text-danger" *ngIf="shipment.submitted && deadweight.errors?.['required'] || deadweight.errors?.['min']">
+                                    Weight is required and greater than 1
+                                </div>
+                            </div>
+                        </div>               
+                    </div>
+                        </ng-container>
+           
+                    <!-- Box Count -->
+                    <div class="form-group" *ngIf="this.formData.shipment_category == 'b2b'">
+                        <label class="col-sm-3 control-label">Box Count</label>
+                        <div class="col-sm-9">
+                            <input type="number" class="form-control" name="box_count" [(ngModel)]="formData.box_count" required min="1" #boxCount="ngModel">
+                            <div class="text-danger" *ngIf="shipment.submitted && boxCount.errors?.['required'] || boxCount.errors?.['min']">
+                                Box Count is required and greater than 1
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+                <!-- Submit Button -->
+                <div class="panel-footer text-right">
+                    <button class="btn btn-purple" type="submit">Ship Order</button>
+                </div>
+            </form>
+            
+  
+        </div>
+    </div>
+  </div>
+  

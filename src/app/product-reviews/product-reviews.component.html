@@ -1,0 +1,88 @@
+<div class="panel">
+  <div class="panel-heading bord-btm clearfix pad-all h-100">
+      <h3 class="panel-title pull-left pad-no">Product Reviews</h3>
+      <div class="pull-right clearfix">
+          <!-- <form class=""> -->
+              <div class="box-inline pad-rgt pull-left">
+                  <div class="select" style="min-width: 300px;">
+                      <select class="form-control" name="rating" id="rating" (change)="selectSearch($event)">
+                          <option value="">Filter by Rating</option>
+                          <option value="rating,desc">Rating (High > Low)</option>
+                          <option value="rating,asc">Rating (Low > High)</option>
+                      </select>
+                  </div>
+              </div>
+          <!-- </form> -->
+      </div>
+  </div>
+  <div class="panel-body">
+      <table class="table table-striped res-table mar-no" cellspacing="0" width="100%">
+          <thead>
+              <tr>
+                  <th>#</th>
+                  <th>Product</th>
+                  <th>Product Owner</th>
+                  <th>Customer</th>
+                  <th>Rating</th>
+                  <th>Comment</th>
+                  <th>Published</th>
+                  <th>Date</th>
+              </tr>
+          </thead>
+          <tbody>
+
+                  <ng-container *ngFor="let review of reviewList | paginate: { itemsPerPage: 10, currentPage: p,totalItems: total }; let i=index">
+                      <tr *ngIf="review.product">
+                          <td>
+                            {{i+1}}
+                          </td>
+                          <td>
+                            <a href="{{frontUrl}}product/{{review?.product?.slug}}" target="_blank">
+                              <!-- $review->product->name -->
+                               {{review?.product?.name}}
+                            </a>
+                        <span *ngIf="review.viewed == 0" class="badge badge-success">New</span>
+                          </td>
+                          <td>
+                            <!-- {{ $review->product->added_by }} -->
+                              {{review?.product?.added_by }}
+                          </td>
+                          <td>
+                            <!-- <?php if($review->name != "") {
+                                    echo  $review->name ;
+                          }elseif($review->user->name != ""){
+                             echo $review->user->name. ' '. ($review->user->email);
+                          }
+                          else{
+                              echo "Anonymous";
+                          }
+                          ?>  -->
+                          {{review.userName ? review.userName : 'Anonymous'}}
+                        </td>
+                          <td>
+                            <!-- {{ $review->rating }} -->
+                              {{review.rating}}
+                          <td>
+                            <!-- {{ $review->comment }} -->
+                              {{review.comment}}
+                          </td>
+                          <td>
+                            <label class="switch">
+                              <input type="checkbox" [checked]="review.status == 1" value="{{review.status}}" (change)="updatePublished($event,review.review_id)">
+                              <span class="slider round"></span></label></td>
+                            <td>{{review.created_at | date:'mediumDate'}}</td>
+                      </tr>
+
+                  </ng-container>
+                  <!-- @endif
+              @endforeach -->
+          </tbody>
+      </table>
+      <div class="clearfix">
+          <div class="pull-right">
+            <pagination-controls (pageChange)="onTableDataChange($event)"></pagination-controls>
+
+          </div>
+      </div>
+  </div>
+</div>

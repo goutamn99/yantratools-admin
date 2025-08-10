@@ -1,0 +1,45 @@
+<div class="col-sm-12">
+
+  <div class="panel">
+
+      <div class="panel-heading">
+
+          <h3 class="panel-title">
+            {{ucFirstReplace(policyList?.name)}}
+          </h3>
+
+      </div>
+
+      <form class="form-horizontal" method="POST" enctype="multipart/form-data">
+
+          <div class="panel-body">
+
+              <div class="form-group">
+
+                  <input type="hidden" name="name" value="">
+
+                  <label class="col-sm-12" for="name">
+                    Content
+                  </label>
+
+                  <div class="col-sm-12">
+                      <ckeditor name="description" [(ngModel)]="formData.content" [editor]="Editor"></ckeditor>
+
+                  </div>
+
+              </div>
+
+          </div>
+
+          <div class="panel-footer text-right">
+
+              <button class="btn btn-purple" type="submit" (click)="savePolicy(formData)">Save</button>
+
+          </div>
+
+      </form>
+
+
+  </div>
+
+</div>

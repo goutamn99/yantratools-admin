@@ -1,0 +1,63 @@
+<div class="row">
+  <div class="col-sm-12">
+      <a href="/add-category" class="btn btn-rounded btn-info pull-right">Add New Category</a>
+  </div>
+</div>
+
+<br>
+<div class="panel">
+  <div class="panel-heading bord-btm clearfix pad-all h-100">
+      <h3 class="panel-title pull-left pad-no">Categories</h3>
+      <div class="pull-right clearfix">
+              <div class="box-inline pad-rgt pull-left">
+                  <div class="" style="min-width: 200px;">
+                      <input type="text" class="form-control" id="search" name="search" (keydown.enter)="search($event)" placeholder="Type name & Enter">
+                  </div>
+              </div>
+      </div>
+  </div>
+  <div class="panel-body">
+      <table class="table table-striped" cellspacing="0" width="100%">
+          <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Banner</th>
+                <th>Icon</th>
+                <th>Featured</th>
+                <th>Commission</th>
+                <th width="10%">Options</th>
+              </tr>
+          </thead>
+          <tbody>
+                  <tr *ngFor="let cat of categoryList | paginate: { itemsPerPage: 10, currentPage: p,totalItems: total }; let i=index">
+                      <td>{{i+1}}</td>
+                      <td>{{cat.name}}</td>
+                      <td><img loading="lazy"  class="img-md" src="{{imageUrl}}{{cat.banner}}" alt="banner"></td>
+                      <td><img loading="lazy"  class="img-xs" src="{{imageUrl}}{{cat.icon}}" alt="icon"></td>
+                      <td><label class="switch">
+                          <input type="checkbox" [checked]="cat.featured == 1" value="{{cat.featured}}" (change)="updateFeatured($event,cat.category_id)">
+                          <span class="slider round"></span></label></td>
+                      <td>{{cat.commision_rate}} %</td>
+                      <td>
+                          <div class="btn-group dropdown">
+                              <button class="btn btn-primary dropdown-toggle dropdown-toggle-icon" data-toggle="dropdown" type="button">
+                                 Actions<i class="dropdown-caret"></i>
+                              </button>
+                              <ul class="dropdown-menu dropdown-menu-right">
+                                  <li><a href="/add-category/{{cat.category_id}}">Edit</a></li>
+                                  <li><a href="javascript:void(0)" (click)="deleteCategory(cat.category_id)">Delete</a></li>
+                              </ul>
+                          </div>
+                      </td>
+                  </tr>
+          </tbody>
+      </table>
+      <div class="clearfix">
+          <div class="pull-right">
+              <pagination-controls (pageChange)="onTableDataChange($event)"></pagination-controls>
+          </div>
+      </div>
+  </div>
+</div>
+

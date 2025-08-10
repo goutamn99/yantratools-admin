@@ -1,0 +1,309 @@
+<div class="tab-base">
+
+  <!--Nav Tabs-->
+  <ul class="nav nav-tabs">
+      <li class="active">
+          <a data-toggle="tab" href="#demo-lft-tab-1" aria-expanded="true">Home slider</a>
+      </li>
+      <li class="">
+          <!-- <a data-toggle="tab" href="#demo-lft-tab-2" aria-expanded="false">Home banner 1</a> -->
+      </li>
+      <li class="">
+        <a data-toggle="tab" href="#demo-lft-tab-3" aria-expanded="false">Home banner </a>
+    </li>
+      <li class="">
+          <a data-toggle="tab" href="#demo-lft-tab-4" aria-expanded="false">Home categories</a>
+      </li>
+
+      <!-- <li class="">
+          <a data-toggle="tab" href="#demo-lft-tab-5" aria-expanded="false">Top 10</a>
+      </li> -->
+  </ul>
+
+  <!--Tabs Content-->
+  <div class="tab-content">
+      <div id="demo-lft-tab-1" class="tab-pane fade active in">
+
+          <div class="row">
+              <div class="col-sm-12">
+                  <a href="/add-slider" class="btn btn-rounded btn-info pull-right">Add New Slider</a>
+              </div>
+          </div>
+
+          <br>
+
+          <div class="panel">
+              <div class="panel-heading">
+                  <h3 class="panel-title">Home slider</h3>
+              </div>
+              <div class="panel-body">
+                  <table class="table table-striped table-bordered" cellspacing="0" width="100%">
+                      <thead>
+                          <tr>
+                              <th>#</th>
+                              <th>Photo</th>
+                              <th width="50%">Link</th>
+                              <th>Published</th>
+                              <th width="10%">Options</th>
+                          </tr>
+                      </thead>
+                      <tbody>
+                              <tr *ngFor="let slider of sliderList; let i=index">
+                                  <td>
+                                    {{i+1}}
+                                  </td>
+                                  <td>
+                                    <img loading="lazy"  class="img-md" src="{{imageUrl}}{{slider.photo}}" alt="Slider Image">
+                                  </td>
+                                  <td>
+                                    {{slider.link}}
+                                  </td>
+                                  <td><label class="switch">
+                                      <input value="{{ slider.published}}" type="checkbox" [checked]="slider.published == 1" (change)="updateSliderPublished($event,slider.slider_id)">
+                                      <span class="slider round"></span>
+                                    </label></td>
+                                  <td>
+                                      <div class="btn-group dropdown">
+                                          <button class="btn btn-primary dropdown-toggle dropdown-toggle-icon" data-toggle="dropdown" type="button">
+                                              Actions <i class="dropdown-caret"></i>
+                                          </button>
+                                          <ul class="dropdown-menu dropdown-menu-right">
+                                            <li>
+                                              <a href="/add-slider/{{slider.slider_id}}">Edit</a>
+                                            </li>
+                                              <li>
+                                                <a href="javascript:void(0)" (click)="deleteSlider(slider.slider_id)">Delete</a>
+                                              </li>
+                                          </ul>
+                                      </div>
+                                  </td>
+                              </tr>
+                      </tbody>
+                  </table>
+
+              </div>
+          </div>
+      </div>
+      <div id="demo-lft-tab-2" class="tab-pane fade">
+
+          <div class="row">
+              <div class="col-sm-12">
+                  <a class="btn btn-rounded btn-info pull-right">Add New Banner</a>
+              </div>
+          </div>
+
+          <br>
+
+          <div class="panel">
+              <div class="panel-heading">
+                  <h3 class="panel-title">Home banner (Max 3 published)</h3>
+              </div>
+              <div class="panel-body">
+                  <table class="table table-striped table-bordered" cellspacing="0" width="100%">
+                      <thead>
+                          <tr>
+                              <th>#</th>
+                              <th>Photo</th>
+                              <th>Position</th>
+                              <th>Published</th>
+                              <th width="10%">Options</th>
+                          </tr>
+                      </thead>
+                      <tbody>
+                              <tr *ngFor="let ban1 of banner1List; let i=index">
+                                  <td>
+                                    {{i+1}}
+                                  </td>
+                                  <td>
+                                    <img loading="lazy"  class="img-md" src="{{imageUrl}}{{ban1.photo}}" alt="banner Image">
+                                  </td>
+                                  <td>
+                                    Banner Position {{ ban1.position }}
+                                  </td>
+                                  <td><label class="switch">
+                                      <input  value="{{ ban1.published}}" type="checkbox" [checked]="ban1.published == 1" (change)="updateBannerPublished($event,ban1.banner_id)">
+                                      <span class="slider round"></span>
+                                    </label></td>
+                                  <td>
+                                      <div class="btn-group dropdown">
+                                          <button class="btn btn-primary dropdown-toggle dropdown-toggle-icon" data-toggle="dropdown" type="button">
+                                              Actions <i class="dropdown-caret"></i>
+                                          </button>
+                                          <ul class="dropdown-menu dropdown-menu-right">
+                                              <li>
+                                                <a href="/add-banner/{{ban1.banner_id}}">Edit</a>
+                                              </li>
+                                              <li>
+                                                <a href="javascript:void(0)" (click)="deleteBanner(ban1.banner_id)">Delete</a>
+                                              </li>
+                                          </ul>
+                                      </div>
+                                  </td>
+                              </tr>
+                          <!-- @endforeach -->
+                      </tbody>
+                  </table>
+
+              </div>
+          </div>
+      </div>
+      <div id="demo-lft-tab-3" class="tab-pane fade">
+
+          <div class="row">
+              <div class="col-sm-12">
+                  <a href="/add-banner" class="btn btn-rounded btn-info pull-right">Add New Banner</a>
+              </div>
+          </div>
+
+          <br>
+
+          <div class="panel">
+              <div class="panel-heading">
+                  <h3 class="panel-title">Home banner (Max 3 published)</h3>
+              </div>
+              <div class="panel-body">
+                  <table class="table table-striped table-bordered" cellspacing="0" width="100%">
+                      <thead>
+                          <tr>
+                              <th>#</th>
+                              <th>Photo</th>
+                              <th>Position</th>
+                              <th>Published</th>
+                              <th width="10%">Options</th>
+                          </tr>
+                      </thead>
+                      <tbody>
+                              <tr *ngFor="let ban2 of banner2List; let i=index">
+                                  <td>
+                                    {{i+1}}
+                                  </td>
+                                  <td>
+                                    <img loading="lazy"  class="img-md" src="{{imageUrl}}{{ban2.photo}}" alt="banner Image">
+                                  </td>
+                                  <td>
+                                    Banner Position {{ ban2.position }}
+                                  </td>
+                                  <td><label class="switch">
+                                      <input value="{{ ban2.published}}" type="checkbox" [checked]="ban2.published == 1" (change)="updateBannerPublished($event,ban2.banner_id)">
+                                      <span class="slider round"></span>
+                                    </label></td>
+                                  <td>
+                                      <div class="btn-group dropdown">
+                                          <button class="btn btn-primary dropdown-toggle dropdown-toggle-icon" data-toggle="dropdown" type="button">
+                                              Actions <i class="dropdown-caret"></i>
+                                          </button>
+                                          <ul class="dropdown-menu dropdown-menu-right">
+                                            <li>
+                                              <a href="/add-banner/{{ban2.banner_id}}">Edit</a>
+                                            </li>
+                                            <li>
+                                              <a href="javascript:void(0)" (click)="deleteBanner(ban2.banner_id)">Delete</a>
+                                            </li>
+                                          </ul>
+                                      </div>
+                                  </td>
+                              </tr>
+                          <!-- @endforeach -->
+                      </tbody>
+                  </table>
+
+              </div>
+          </div>
+      </div>
+      <div id="demo-lft-tab-4" class="tab-pane fade">
+
+          <div class="row">
+              <div class="col-sm-12">
+                  <a href="/add-homecat" class="btn btn-rounded btn-info pull-right">Add New Category</a>
+              </div>
+          </div>
+
+          <br>
+
+          <div class="panel">
+              <div class="panel-heading">
+                  <h3 class="panel-title">Home Categories</h3>
+              </div>
+              <div class="panel-body">
+                  <table class="table table-striped table-bordered" cellspacing="0" width="100%">
+                      <thead>
+                          <tr>
+                              <th>#</th>
+                              <th>Category</th>
+                              <th>Status</th>
+                              <th width="10%">Options</th>
+                          </tr>
+                      </thead>
+                      <tbody>
+                                  <tr *ngFor="let hcat of homeCatList; let i=index">
+                                      <td>
+                                        {{i+1}}
+                                      </td>
+                                      <td>
+                                        {{hcat.category_name}}
+                                      </td>
+                                      <td><label class="switch">
+                                          <input value="{{ hcat.status }}" type="checkbox" [checked]="hcat.status ==1" (change)="updateHomeCatPublished($event,hcat.homecat_id)">
+                                          <span class="slider round"></span>
+                                        </label></td>
+                                      <td>
+                                          <div class="btn-group dropdown">
+                                              <button class="btn btn-primary dropdown-toggle dropdown-toggle-icon" data-toggle="dropdown" type="button">
+                                                  Actions <i class="dropdown-caret"></i>
+                                              </button>
+                                              <ul class="dropdown-menu dropdown-menu-right">
+                                                  <li>
+                                                    <!-- <a onclick="edit_home_category({{ $home_category->id }})">Edit</a> -->
+                                                  </li>
+                                                  <li>
+                                                    <a href="javascript:void(0)" (click)="deleteHomeCat(hcat.homecat_id)">Delete</a>
+                                                  </li>
+                                              </ul>
+                                          </div>
+                                      </td>
+                                  </tr>
+                              <!-- @endif
+                          @endforeach -->
+                      </tbody>
+                  </table>
+
+              </div>
+          </div>
+      </div>
+      <div id="demo-lft-tab-5" class="tab-pane fade">
+          <div class="panel">
+              <div class="panel-heading">
+                  <h3 class="panel-title">Top 10 Information</h3>
+              </div>
+              <form class="form-horizontal">
+                  <!-- @csrf -->
+                  <div class="panel-body">
+                      <div class="form-group">
+                          <label class="col-sm-3" for="url">Top Categories (Max 10)</label>
+                          <div class="col-sm-9">
+                              <select class="form-control demo-select2-max-10" name="top_categories" multiple>
+                                  <!-- @foreach (\App\Category::all() as $key => $category) -->
+                                      <option *ngFor="let cat of categoryList" value="{{ cat.category_id }}" [selected]="cat.top == 1">{{ cat.name }}</option>
+                                  <!-- @endforeach -->
+                              </select>
+                          </div>
+                      </div>
+                      <div class="form-group">
+                          <label class="col-sm-3" for="url">Top Brands (Max 10)</label>
+                          <div class="col-sm-9">
+                              <select class="form-control demo-select2-max-10" name="top_brands" multiple>
+                                  <!-- @foreach (\App\Brand::all() as $key => $brand) -->
+                                      <option *ngFor="let brand of brandList" value="{{ brand.brand_id }}" [selected]="brand.top == 1">{{ brand.name }}</option>
+                                  <!-- @endforeach -->
+                              </select>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="panel-footer text-right">
+                      <button class="btn btn-purple" type="submit">Save</button>
+                  </div>
+              </form>
+          </div>
+      </div>
+  </div>
+</div>

@@ -1,0 +1,116 @@
+<div class="row">
+  <div class="col-sm-12">
+      <a href="" class="btn btn-rounded btn-info pull-right">Add New Seller</a>
+  </div>
+</div>
+
+<br>
+<div class="panel">
+  <div class="panel-heading bord-btm clearfix pad-all h-100">
+      <h3 class="panel-title pull-left pad-no">Sellers</h3>
+      <div class="pull-right clearfix">
+          <!-- <form class="" id="sort_sellers" action="" method="GET"> -->
+              <div class="box-inline pad-rgt pull-left">
+                  <div class="select" style="min-width: 300px;">
+                      <select class="form-control" name="approved_status" id="approved_status" (change)="selectSearch($event)">
+                          <option value="">Filter by Approval</option>
+                          <option value="1">Approved</option>
+                          <option value="0">Non-Approved</option>
+                      </select>
+                  </div>
+              </div>
+              <div class="box-inline pad-rgt pull-left">
+                  <div class="" style="min-width: 200px;">
+                      <input type="text" class="form-control" id="search" name="search" (keyup.enter)="search($event)" placeholder="Type name or email & Enter">
+                  </div>
+              </div>
+          <!-- </form> -->
+      </div>
+  </div>
+  <div class="panel-body">
+      <table class="table table-striped" cellspacing="0" width="100%">
+          <thead>
+          <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Email Address</th>
+              <th>Verification Info</th>
+              <th>Approval</th>
+              <th>Num. of Products</th>
+              <th>Due to seller</th>
+              <th width="10%">Options</th>
+          </tr>
+          </thead>
+          <tbody>
+                  <tr *ngFor="let seller of sellerList | paginate: { itemsPerPage: 10, currentPage: p,totalItems: total }; let i=index">
+                      <td>
+                        {{i+1}}
+                      </td>
+                      <td>
+                        <i *ngIf="seller?.user.banned == 1" class="fa fa-ban text-danger" aria-hidden="true"></i>
+                        <span *ngIf="seller?.user.banned == 1">{{seller?.user?.name}}</span>
+                      </td>
+                      <td>
+                         {{seller?.user?.phone}}
+                      </td>
+                      <td>
+                        {{seller?.user?.email}}
+                      </td>
+                      <td>
+                              <a href="" *ngIf="seller.verification_info != null">
+                                  <div class="label label-table label-info">
+                                      Show
+                                  </div>
+                              </a>
+                      </td>
+                      <td>
+                          <label class="switch">
+                              <input type="checkbox" [checked]="seller.verification_status == 1">
+                              <span class="slider round"></span>
+                          </label>
+                      </td>
+                      <td>
+                     {{seller.productCount}}
+                      </td>
+                      <td>
+                          <span *ngIf="seller.admin_to_pay >= 0">
+                            {{ formatPrice(seller.admin_to_pay) }}
+                          </span>
+                          <span *ngIf="seller.admin_to_pay < 0">
+                            {{ formatPrice(seller.admin_to_pay) }} (Due to Admin)
+                          </span>
+                      </td>
+                      <td>
+                          <div class="btn-group dropdown">
+                              <button class="btn btn-primary dropdown-toggle dropdown-toggle-icon" data-toggle="dropdown" type="button">
+                                  Actions <i class="dropdown-caret"></i>
+                              </button>
+                              <ul class="dropdown-menu dropdown-menu-right">
+                                  <!-- <li><a onclick="show_seller_profile('{{$seller->id}}');">Profile</a></li>
+                                  <li><a href="{{route('sellers.login', encrypt($seller->id))}}">Log in as this Seller</a></li>
+                                  <li><a onclick="show_seller_payment_modal('{{$seller->id}}');">Pay Now</a></li>
+                                  <li><a href="{{route('sellers.payment_history', encrypt($seller->id))}}">Payment History</a></li>
+                                  <li><a href="{{route('sellers.edit', encrypt($seller->id))}}">Edit</a></li>
+                                  @if($seller->user->banned != 1)
+                                  <li><a href="#" onclick="confirm_ban('{{route('sellers.ban', $seller->id)}}');">Ban this seller  <i class="fa fa-ban text-danger" aria-hidden="true"></i> </a></li>
+                                  @else
+                                  <li><a href="#" onclick="confirm_unban('{{route('sellers.ban', $seller->id)}}');">Unban this seller <i class="fa fa-check text-success" aria-hidden="true"></i></a></li>
+                                  @endif
+                                  <li><a onclick="confirm_modal('{{route('sellers.destroy', $seller->id)}}');">Delete</a></li> -->
+                              </ul>
+                          </div>
+                      </td>
+                  </tr>
+              <!-- @endif
+          @endforeach -->
+          </tbody>
+      </table>
+      <div class="clearfix">
+          <div class="pull-right">
+              <pagination-controls (pageChange)="onTableDataChange($event)"></pagination-controls>
+          </div>
+      </div>
+  </div>
+</div>
+

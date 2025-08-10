@@ -1,0 +1,70 @@
+<div class="row">
+  <div class="col-lg-8 col-lg-offset-2">
+      <div class="panel">
+          <div class="panel-heading bord-btm">
+              <h3 class="panel-title">Create</h3>
+          </div>
+
+          <form class="form-horizontal" method="POST" #addBlog="ngForm" (ngSubmit)="saveBlog(formData)">
+
+              <div class="panel-body">
+
+                   <div class="form-group">
+                      <label class="col-sm-3 control-label" for="blog_image">Image</label>
+                      <div class="col-sm-9">
+                          <input type="file" id="meta_image" name="blog_image" class="form-control" (change)="onImageSelected($event)">
+                          <div *ngIf="imagePreview">
+                            <img [src]="imagePreview" alt="Image Preview" width="100">
+                          </div>
+                          <div *ngIf="formData.blog_image">
+                            <img [src]="imageUrl+formData.blog_image" alt="Image Preview" width="100">
+                          </div>
+                      </div>
+
+
+                  </div>
+
+                  <div class="form-group">
+                      <label class="col-sm-3 control-label" for="title">Title</label>
+                      <div class="col-sm-9">
+                          <input type="text" placeholder="Title" id="title" name="blog_title" class="form-control" [(ngModel)]="formData.blog_title">
+                      </div>
+                  </div>
+
+                  <div class="form-group">
+                      <label class="col-sm-3 control-label" for="content">Content</label>
+                      <div class="col-sm-9">
+                          <!-- <textarea class="editor" name="blog_description" [(ngModel)]="formData.blog_description"></textarea> -->
+                    <ckeditor name="description" [(ngModel)]="formData.blog_description" [editor]="Editor"></ckeditor>
+
+                      </div>
+                  </div>
+                  <div class="form-group">
+                      <label class="col-sm-3 control-label" for="title">Meta Title</label>
+                      <div class="col-sm-9">
+                          <input type="text" placeholder="Meta Title" id="meta_title" name="meta_title" class="form-control" [(ngModel)]="formData.meta_title">
+                      </div>
+                  </div>
+                  <div class="form-group">
+                      <label class="col-sm-3 control-label" for="title">Meta Keyword</label>
+                      <div class="col-sm-9">
+                          <input type="text" placeholder="Meta Keyword" id="meta_keyword" name="meta_keyword" class="form-control" [(ngModel)]="formData.meta_keyword">
+                      </div>
+                  </div>
+                  <div class="form-group">
+                      <label class="col-sm-3 control-label" for="title">Meta Description</label>
+                      <div class="col-sm-9">
+                          <input type="text" placeholder="Meta Description" id="meta_description" name="meta_description" class="form-control" [(ngModel)]="formData.meta_description">
+                      </div>
+                  </div>
+
+
+              </div>
+              <div class="panel-footer text-right">
+                  <button class="btn btn-purple" type="submit">Save</button>
+              </div>
+          </form>
+
+      </div>
+  </div>
+</div>

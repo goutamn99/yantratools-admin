@@ -1,0 +1,134 @@
+<div class="panel">
+  <div class="panel-heading bord-btm clearfix pad-all h-100">
+      <h3 class="panel-title pull-left pad-no">Orders</h3>
+
+      <div class="pull-right clearfix">
+          <!-- <form class="" id="sort_orders" action="" method="GET"> -->
+              <div class="box-inline pad-rgt pull-left">
+                  <div class="" style="min-width: 200px;">
+                      <input type="text" class="form-control" id="search" name="search" placeholder="Type Order code & hit Enter">
+                  </div>
+              </div>
+          <!-- </form> -->
+      </div>
+  </div>
+  <div class="panel-body">
+      <table class="table table-striped" cellspacing="0" width="100%">
+          <thead>
+              <tr>
+                  <th>#</th>
+                  <th>Order Code</th>
+                  <th>Num. of Products</th>
+                  <th>Customer</th>
+                  <th>Customer GST Number</th>
+                  <th>Amount</th>
+                  <th>Payment Mode and Charges</th>
+                  <th>Delivery Status</th>
+                  <th>Payment Status</th>
+                  <!-- @if ($refund_request_addon != null && $refund_request_addon->activated == 1)
+                      <th>Refund</th>
+                  @endif -->
+                  <th width="10%">options</th>
+              </tr>
+          </thead>
+          <tbody>
+              <!-- @foreach ($orders as $key => $order) -->
+                  <tr *ngFor="let sale of salesList | paginate: { itemsPerPage: 10, currentPage: p,totalItems: total }; let i=index">
+                      <td>
+                         {{i+1}}
+                      </td>
+                      <td>
+                       {{sale?.code}}
+                      </td>
+                      <td>
+                            {{sale?.orderDetails.length}}
+                      </td>
+                      <td>
+                          <span *ngIf="sale?.user">
+                            {{sale?.user?.name ? sale?.user?.name : 'Name not present'}}
+                          </span>
+                      </td>
+                      <td>
+                            {{sale?.cust_gst_num}}
+                      </td>
+                      <td>
+                            {{formatPrice(getStrToNumber(sale.grand_total))}}
+                      </td>
+                      <td>
+                              <ng-container *ngIf="sale.p_mode == '1'">
+                                {{formatPrice(getStrToNumber(sale.full_with_discount))}}
+                              </ng-container>
+                              <ng-container *ngIf="sale.p_mode == '2'">
+                                <i class="bg-green"></i> {{ formatPrice(sale.advance_payment) }}<br/>
+                                <i class="bg-green"></i> {{ formatPrice(getStrToNumber(sale.rest_payment)+ getStrToNumber(sale.totalShipping)) }}
+                              </ng-container>
+                              <ng-container *ngIf="sale.p_mode == '3'">
+                                  {{formatPrice(getStrToNumber(sale.cod_charges))}}
+                              </ng-container>
+                              <ng-container *ngIf="sale.p_mode == '4'">
+                                  {{formatPrice(getStrToNumber(sale.grand_total))}}
+                              </ng-container>
+                      </td>
+                      <td>
+                          {{sale.status}}
+                      </td>
+                      <td>
+                          <span class="badge badge--2 mr-4">
+                            <ng-container *ngIf="sale.p_mode == '1'">
+                              <i class="bg-green"></i> Full Amt. with 3% Discount
+                            </ng-container>
+                            <ng-container *ngIf="sale.p_mode == '2'">
+                              <i class="bg-green"></i> Advance Payment
+                            </ng-container>
+                            <ng-container *ngIf="sale.p_mode == '3'">
+                              <i class="bg-green"></i> Cash On Delivery
+                            </ng-container>
+                            <ng-container *ngIf="sale.p_mode == '4'">
+                              <i class="bg-green"></i> Full Amount
+                            </ng-container>
+                          </span>
+                      </td>
+                      <td>
+                          <span class="badge badge--2 mr-4">
+                              <ng-container *ngIf="sale.payment_status == 'paid'" >
+                                <i class="bg-green"></i> Paid
+                              </ng-container>
+                              <ng-container *ngIf="sale.payment_status != 'paid'" >
+                                <i class="bg-red"></i> Unpaid
+                              </ng-container>
+                          </span>
+                      </td>
+                      <!-- @if ($refund_request_addon != null && $refund_request_addon->activated == 1)
+                          <td>
+                              @if (count($order->refund_requests) > 0)
+                                  {{ count($order->refund_requests) }} Refund
+                              @else
+                                  No Refund
+                              @endif
+                          </td>
+                      @endif -->
+                      <td>
+                          <div class="btn-group dropdown">
+                              <button class="btn btn-primary dropdown-toggle dropdown-toggle-icon" data-toggle="dropdown" type="button">
+                                  Actions <i class="dropdown-caret"></i>
+                              </button>
+                              <ul class="dropdown-menu dropdown-menu-right">
+                                  <li><a href="">View</a></li>
+                                  <li><a href="">Download Invoice</a></li>
+                                  <li><a >Delete</a></li>
+                              </ul>
+                          </div>
+                      </td>
+                  </tr>
+              <!-- @endforeach -->
+          </tbody>
+      </table>
+      <div class="clearfix">
+          <div class="pull-right">
+              <!-- {{ $orders->appends(request()->input())->links() }} -->
+              <pagination-controls (pageChange)="onTableDataChange($event)"></pagination-controls>
+
+          </div>
+      </div>
+  </div>
+</div>

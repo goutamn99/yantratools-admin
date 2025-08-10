@@ -1,0 +1,52 @@
+<div class="panel">
+  <div class="panel-heading">
+      <h3 class="panel-title">Conversations</h3>
+  </div>
+  <div class="panel-body">
+      <table class="table table-striped table-bordered" cellspacing="0" width="100%">
+          <thead>
+              <tr>
+                  <th>#</th>
+                  <th>Date</th>
+                  <th>Title</th>
+                  <th>Sender</th>
+                  <th>Receiver</th>
+                  <th width="10%">Options</th>
+              </tr>
+          </thead>
+          <tbody>
+                  <tr *ngFor="let conv of convList | paginate: { itemsPerPage: 10, currentPage: p,totalItems: total }; let i=index">
+                      <td>
+                        {{i+1}}
+                      </td>
+                      <td>
+                          {{conv.created_at | date:'dd/MM/YYYY'}}
+                      </td>
+                      <td>
+                          {{conv.title}}
+                      </td>
+                      <td>
+                        {{ conv.sender.name ? conv.sender.name : conv.sender.email }}
+                        <span *ngIf="conv.receiver_viewed == 0" class="pull-right badge badge-info">New</span>
+                      </td>
+                      <td>
+                          {{ conv.receiver.name ? conv.receiver.name : conv.receiver.email}}
+                          <span *ngIf="conv.sender_viewed == 0" class="pull-right badge badge-info">New</span>
+                      </td>
+                      <td>
+                          <div class="btn-group dropdown">
+                              <button class="btn btn-primary dropdown-toggle dropdown-toggle-icon" data-toggle="dropdown" type="button">
+                                  Actions <i class="dropdown-caret"></i>
+                              </button>
+                              <ul class="dropdown-menu dropdown-menu-right">
+                                  <li><a href="/view-conversation/{{conv.conv_id}}">View</a></li>
+                                  <li><a href="javascript:void(0)" (click)="deleteConversation(conv.conv_id)">Delete</a></li>
+                              </ul>
+                          </div>
+                      </td>
+                  </tr>
+          </tbody>
+      </table>
+      <pagination-controls (pageChange)="onTableDataChange($event)"></pagination-controls>
+  </div>
+</div>

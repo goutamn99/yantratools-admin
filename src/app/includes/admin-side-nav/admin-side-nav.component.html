@@ -1,0 +1,1301 @@
+
+<nav id="mainnav-container">
+
+  <div id="mainnav">
+      <div id="mainnav-menu-wrap">
+
+          <div class="nano">
+
+              <div class="nano-content">
+
+                  <div id="mainnav-shortcut" class="hidden">
+
+                      <ul class="list-unstyled shortcut-wrap">
+
+                          <li class="col-xs-3" data-content="My Profile">
+
+                              <a class="shortcut-grid" href="#">
+
+                                  <div class="icon-wrap icon-wrap-sm icon-circle bg-mint">
+
+                                  <i class="demo-pli-male"></i>
+
+                                  </div>
+
+                              </a>
+
+                          </li>
+
+                          <li class="col-xs-3" data-content="Messages">
+
+                              <a class="shortcut-grid" href="#">
+
+                                  <div class="icon-wrap icon-wrap-sm icon-circle bg-warning">
+
+                                  <i class="demo-pli-speech-bubble-3"></i>
+
+                                  </div>
+
+                              </a>
+
+                          </li>
+
+                          <li class="col-xs-3" data-content="Activity">
+
+                              <a class="shortcut-grid" href="#">
+
+                                  <div class="icon-wrap icon-wrap-sm icon-circle bg-success">
+
+                                  <i class="demo-pli-thunder"></i>
+
+                                  </div>
+
+                              </a>
+
+                          </li>
+
+                          <li class="col-xs-3" data-content="Lock Screen">
+
+                              <a class="shortcut-grid" href="#">
+
+                                  <div class="icon-wrap icon-wrap-sm icon-circle bg-purple">
+
+                                  <i class="demo-pli-lock-2"></i>
+
+                                  </div>
+
+                              </a>
+
+                          </li>
+
+                      </ul>
+
+                  </div>
+
+                  <ul id="mainnav-menu" class="list-group">
+
+                      <!--Menu list item-->
+
+                      <li class="{{areActiveRoutes('dashboard')}}">
+
+                          <a class="nav-link" href="/dashboard">
+
+                              <i class="fa fa-home"></i>
+
+                              <span class="menu-title">Dashboard</span>
+
+                          </a>
+
+                      </li>
+
+
+
+                      <!-- @if (\App\Addon::where('unique_identifier', 'pos_system')->first() != null && \App\Addon::where('unique_identifier', 'pos_system')->first()->activated) -->
+
+
+
+                          <!-- <li>
+
+                              <a href="#">
+
+                                  <i class="fa fa-print"></i>
+
+                                  <span class="menu-title">POS Manager</span>
+
+                                  <i class="arrow"></i>
+
+                              </a>
+
+
+                              <ul class="collapse">
+
+                                  <li class="">
+
+                                      <a class="nav-link" href="poin-of-sales.index">POS Manager</a>
+
+                                  </li>
+
+                                  <li class="">
+
+                                      <a class="nav-link" href="poin-of-sales.activation">POS Configuration</a>
+
+                                  </li>
+
+                              </ul>
+
+                          </li> -->
+
+                      <!-- @endif -->
+
+
+
+                      <!-- Product Menu -->
+
+                      <!-- @if(Auth::user()->user_type == 'admin' || in_array('1', json_decode(Auth::user()->staff->role->permissions))) -->
+
+                          <li *ngIf="hasPermission(1) || userType == 'admin'">
+
+                              <a href="#">
+
+                                  <i class="fa fa-shopping-cart"></i>
+
+                                  <span class="menu-title">Products</span>
+
+                                  <i class="arrow"></i>
+
+                              </a>
+
+
+
+                              <!--Submenu-->
+
+                              <ul class="collapse">
+
+                                  <li class="{{areActiveRoutes('brands')}}">
+
+                                      <a class="nav-link" routerLink="/brands">Brand</a>
+
+                                  </li>
+
+                                  <li class="{{areActiveRoutes('categories')}}">
+
+                                      <a class="nav-link" routerLink="/categories">Category</a>
+
+                                  </li>
+
+                                  <li class="{{areActiveRoutes('subcategories')}}">
+
+                                      <a class="nav-link" routerLink="/subcategories">Subcategory</a>
+
+                                  </li>
+
+                                  <li class="{{areActiveRoutes('subsubcategories')}}">
+
+                                      <a class="nav-link" routerLink="/subsubcategories">Sub Subcategory</a>
+
+                                  </li>
+
+                                  <li class="{{areActiveRoutes('inhouse-products')}}">
+
+                                      <a class="nav-link" routerLink="/inhouse-products">In House Products</a>
+
+                                  </li>
+
+                                  <!-- @if(\App\BusinessSetting::where('type', 'vendor_system_activation')->first()->value == 1)
+
+                                      <li class="{{ areActiveRoutes(['products.seller', 'products.seller.edit'])}}">
+
+                                          <a class="nav-link" href="products.seller">Seller Products</a>
+
+                                      </li>
+
+                                  @endif -->
+<!--
+                                  @if(\App\BusinessSetting::where('type', 'classified_product')->first()->value == 1)
+
+                                      <li class="{{ areActiveRoutes(['classified_products'])}}">
+
+                                          <a class="nav-link" href="classified_products">Classified Products</a>
+
+                                      </li>
+
+                                  @endif -->
+
+                                  <li class="{{areActiveRoutes('digital-products')}}">
+
+                                      <a class="nav-link" routerLink="/digital-products">Digital Products</a>
+
+                                  </li>
+
+                                  <li class="{{areActiveRoutes('product-bulk-upload')}}">
+
+                                      <a class="nav-link" routerLink="/product-bulk-upload">Bulk Import</a>
+
+                                  </li>
+
+                                  <li class="{{areActiveRoutes('product-bulk-export')}}">
+
+                                      <a class="nav-link" href="javascript:void(0)" (click)="exportAppData()">Bulk Export</a>
+
+                                  </li>
+
+                                  <li class="{{areActiveRoutes('product-reviews')}}">
+
+                                      <a class="nav-link" routerLink="/product-reviews">Product Reviews
+                                        <span class="pull-right badge badge-info">{{sidebarList?.prdReviewCount }}
+
+                                      </span>
+                                    </a>
+
+                                  </li>
+<li class="{{areActiveRoutes('product-questions')}}">
+
+<a class="nav-link" routerLink="/product-questions">Product Questions
+  <span class="pull-right badge badge-info">{{sidebarList?.prdQuestionCount }}</span>
+</a>
+
+</li>
+
+                              </ul>
+
+                          </li>
+
+                      <!-- @endif -->
+
+
+
+                      <!-- @if(Auth::user()->user_type == 'admin' || in_array('2', json_decode(Auth::user()->staff->role->permissions))) -->
+
+                      <!-- <li class="{{areActiveRoutes('flash-deals')}}" *ngIf="hasPermission(2) || userType == 'admin'">
+
+                          <a class="nav-link" routerLink="/flash-deals">
+
+                              <i class="fa fa-bolt"></i>
+
+                              <span class="menu-title">Flash Deal</span>
+
+                          </a>
+
+                      </li> -->
+
+                      <!-- @endif -->
+
+
+<!--
+                      @if(Auth::user()->user_type == 'admin' || in_array('3', json_decode(Auth::user()->staff->role->permissions)))
+
+                          @php
+
+                              $orders = DB::table('orders')
+
+                                          ->orderBy('code', 'desc')
+
+                                          ->join('order_details', 'orders.id', '=', 'order_details.order_id')
+
+                                          ->where('order_details.seller_id', \App\User::where('user_type', 'admin')->first()->id)
+
+                                          ->where('orders.viewed', 0)
+
+                                          ->select('orders.id')
+
+                                          ->distinct()
+
+                                          ->count();
+
+                          @endphp -->
+
+                          <li *ngIf="hasPermission(3) || userType == 'admin'">
+
+                            <a href="#">
+
+                                <i class="fa fa-shopping-basket"></i>
+
+                                <span class="menu-title">Orders</span>
+
+                                <i class="arrow"></i>
+
+                            </a>
+
+
+
+                            <!--Submenu-->
+
+                            <ul class="collapse">
+
+                                <li class="{{areActiveRoutes('orders')}}">
+
+                                    <a class="nav-link" routerLink="/orders">Inhouse Orders
+                                      <span class="pull-right badge badge-info">{{ sidebarList?.orderCount }}</span>
+
+                                    </a>
+
+                                </li>
+                                <li class="{{areActiveRoutes('unshipped')}}">
+
+                                    <a class="nav-link" routerLink="/unshipped">Unshipped Orders
+                                    </a>
+
+                                </li>
+                                <li class="{{areActiveRoutes('export-order-summary')}}">
+
+                                  <a class="nav-link" routerLink="/export-order-summary">Export Order Summary</a>
+
+                              </li>
+                              <li class="{{areActiveRoutes('warehouses')}}">
+
+                                <a class="nav-link" routerLink="/warehouse">Warehouses</a>
+
+                            </li>
+                                </ul>
+
+                      <!-- @endif -->
+
+
+
+                      <!-- @if(Auth::user()->user_type == 'admin' || in_array('14', json_decode(Auth::user()->staff->role->permissions))) -->
+
+                      <!-- <li class="{{areActiveRoutes('orders_by_pickup_point')}}" *ngIf="hasPermission(14) || userType == 'admin'">
+
+                          <a class="nav-link" href="/orders_by_pickup_point">
+
+                              <i class="fa fa-money"></i>
+
+                              <span class="menu-title">Pick-up Point Order</span>
+
+                          </a>
+
+                      </li> -->
+
+                      <!-- @endif -->
+
+
+
+                      <!-- @if(Auth::user()->user_type == 'admin' || in_array('4', json_decode(Auth::user()->staff->role->permissions))) -->
+<!--
+                      <li class="{{areActiveRoutes('sales')}}" *ngIf="hasPermission(4) || userType == 'admin'">
+
+                          <a class="nav-link" href="/sales">
+
+                              <i class="fa fa-money"></i>
+
+                              <span class="menu-title">Total sales</span>
+
+                          </a>
+
+                      </li> -->
+
+
+                      <li class="{{areActiveRoutes('request_callback')}}" *ngIf="hasPermission(4) || userType == 'admin'">
+
+                      <a class="nav-link" href="/request_callback">
+
+                          <i class="fa fa-comment"></i>
+
+                          <span class="menu-title">Request CallBack</span>
+
+                      </a>
+
+                      </li>
+
+                      <li class="{{areActiveRoutes('model_callback')}}" *ngIf="hasPermission(18) || userType == 'admin'">
+
+                        <a class="nav-link" href="/model_callback">
+
+                            <i class="fa fa-comment"></i>
+
+                            <span class="menu-title">Model CallBack Data</span>
+
+                        </a>
+
+                        </li>
+
+                      <!-- @endif -->
+
+
+
+                      <!-- @if (\App\Addon::where('unique_identifier', 'refund_request')->first() != null) -->
+
+                          <!-- <li>
+
+                              <a href="#">
+
+                                  <i class="fa fa-refresh"></i>
+
+                                  <span class="menu-title">Refund Request</span>
+
+                                  <i class="arrow"></i>
+
+                              </a>
+
+
+                              <ul class="collapse">
+
+                                  <li class="">
+
+                                      <a class="nav-link" href="refund_requests_all">Refund Requests</a>
+
+                                  </li>
+
+                                  <li class="">
+
+                                      <a class="nav-link" href="paid_refund">Approved Refund</a>
+
+                                  </li>
+
+                                  <li class="">
+
+                                      <a class="nav-link" href="refund_time_config">Refund Configuration</a>
+
+                                  </li>
+
+                              </ul>
+
+                          </li> -->
+
+                      <!-- @endif
+
+                      @if((Auth::user()->user_type == 'admin' || in_array('5', json_decode(Auth::user()->staff->role->permissions))) && \App\BusinessSetting::where('type', 'vendor_system_activation')->first()->value == 1) -->
+
+                      <!-- <li *ngIf="hasPermission(5)">
+
+                          <a href="#">
+
+                              <i class="fa fa-user-plus"></i>
+
+                              <span class="menu-title">Sellers</span>
+
+                              <i class="arrow"></i>
+
+                          </a> -->
+
+
+
+                          <!--Submenu-->
+
+                          <!-- <ul class="collapse">
+
+                              <li class="{{areActiveRoutes('sellers')}}">
+                                  <a class="nav-link" href="/sellers">Seller List <span class="pull-right badge badge-info">{{ sidebarList?.sellerCount}}</span></a>
+
+                              </li>
+
+                              <li class="">
+
+                                  <a class="nav-link" href="">Seller Withdraw Requests</a>
+
+                              </li>
+
+                              <li class="">
+
+                                  <a class="nav-link" href="">Seller Payments</a>
+
+                              </li>
+
+                              <li class="">
+
+                                  <a class="nav-link" href="">Seller Commission</a>
+
+                              </li>
+
+                              <li class="">
+
+                                  <a class="nav-link" href="seller_verification_form.index">Seller Verification Form</a>
+
+                              </li>
+
+                              @if (\App\Addon::where('unique_identifier', 'seller_subscription')->first() != null && \App\Addon::where('unique_identifier', 'seller_subscription')->first()->activated)
+
+                                  <li class="{{ areActiveRoutes(['seller_packages.index', 'seller_packages.create', 'seller_packages.edit'])}}">
+
+                                      <a class="nav-link" href="{{ route('seller_packages.index') }}">Seller Packages</a>
+
+                                  </li>
+
+                              @endif
+
+                          </ul> -->
+
+                      <!-- </li> -->
+
+                      <!-- @endif
+
+
+
+                      @if(Auth::user()->user_type == 'admin' || in_array('6', json_decode(Auth::user()->staff->role->permissions))) -->
+
+                      <li *ngIf="hasPermission(6) || userType == 'admin'">
+
+                          <a href="#">
+
+                              <i class="fa fa-user-plus"></i>
+
+                              <span class="menu-title">Customers</span>
+
+                              <i class="arrow"></i>
+
+                          </a>
+
+
+
+                          <!--Submenu-->
+
+                          <ul class="collapse">
+
+                              <li class="{{areActiveRoutes('customers')}}">
+
+                                  <a class="nav-link" href="/customers">Customer list</a>
+
+                              </li>
+
+                              <!-- <li class="">
+
+                                  <a class="nav-link" href="">Classified Packages</a>
+
+                              </li> -->
+
+                          </ul>
+
+                      </li>
+
+                      <!-- @endif
+
+                     @if(Auth::user()->user_type == 'admin' || in_array('16', json_decode(Auth::user()->staff->role->permissions))) -->
+
+                      <li class="{{areActiveRoutes('conversations')}}" *ngIf="hasPermission(16) || userType == 'admin'">
+
+                          <a class="nav-link" href="/conversations">
+
+                              <i class="fa fa-comment"></i>
+
+                              <span class="menu-title">Conversations</span>
+
+                                  <span class="pull-right badge badge-info">
+            {{ sidebarList?.conversationCount }}
+                                  </span>
+
+                          </a>
+
+                      </li>
+<!--@endif
+
+
+
+                      @if(Auth::user()->user_type == 'admin' || in_array('17', json_decode(Auth::user()->staff->role->permissions))) -->
+
+                      <!-- <li *ngIf="hasPermission(17)">
+
+                          <a href="#">
+
+                              <i class="fa fa-file"></i>
+
+                              <span class="menu-title">Reports</span>
+
+                              <i class="arrow"></i>
+
+                          </a>
+
+
+                          <ul class="collapse">
+
+                              <li class="">
+
+                                  <a class="nav-link" href="">Stock Report</a>
+
+                              </li>
+
+                              <li class="">
+
+                                  <a class="nav-link" href="">In House Sale Report</a>
+
+                              </li>
+
+                              <li class="">
+
+                                  <a class="nav-link" href="">Seller Report</a>
+
+                              </li>
+
+                              <li class="">
+
+                                  <a class="nav-link" href="">Seller Based Selling Report</a>
+
+                              </li>
+
+                              <li class="">
+
+                                  <a class="nav-link" href="">Product Wish Report</a>
+
+                              </li>
+
+                          </ul>
+
+                      </li> -->
+
+                      <!-- @endif
+
+
+
+                      @if(Auth::user()->user_type == 'admin' || in_array('7', json_decode(Auth::user()->staff->role->permissions))) -->
+<!--
+                      <li *ngIf="hasPermission(7)">
+
+                          <a href="#">
+
+                              <i class="fa fa-envelope"></i>
+
+                              <span class="menu-title">Messaging</span>
+
+                              <i class="arrow"></i>
+
+                          </a>
+
+
+                          <ul class="collapse">
+
+                              <li class="">
+
+                                  <a class="nav-link" href="newsletters.index">Newsletters</a>
+
+                              </li>
+
+
+
+                              @if (\App\Addon::where('unique_identifier', 'otp_system')->first() != null)
+
+                                  <li class="{{ areActiveRoutes(['sms.index'])}}">
+
+                                      <a class="nav-link" href="sms.index">SMS</a>
+
+                                  </li>
+
+                              @endif
+
+                          </ul>
+
+                      </li> -->
+<!--
+                      @endif
+
+
+
+                      @if(Auth::user()->user_type == 'admin' || in_array('8', json_decode(Auth::user()->staff->role->permissions))) -->
+
+                      <!-- <li *ngIf="hasPermission(8)">
+
+                          <a href="#">
+
+                              <i class="fa fa-briefcase"></i>
+
+                              <span class="menu-title">Business Settings</span>
+
+                              <i class="arrow"></i>
+
+                          </a>
+
+
+                          <ul class="collapse">
+
+                              <li class="">
+
+                                  <a class="nav-link" href="activation.index">Activation</a>
+
+                              </li>
+
+                              <li class="">
+
+                                  <a class="nav-link" href="">Payment method</a>
+
+                              </li>
+
+                              <li class="">
+
+                                  <a class="nav-link" href="">SMTP Settings</a>
+
+                              </li>
+
+                              <li class="">
+
+                                  <a class="nav-link" href="">Google Analytics</a>
+
+                              </li>
+
+                              <li class="">
+
+                                  <a class="nav-link" href="">Google reCAPTCHA</a>
+
+                              </li>
+
+                              <li class="">
+
+                                  <a class="nav-link" href="">Facebook Chat & Pixel</a>
+
+                              </li>
+
+                              <li class="">
+
+                                  <a class="nav-link" href="">Social Media Login</a>
+
+                              </li>
+
+                              <li class="">
+
+                                  <a class="nav-link" href="currency.index">Currency</a>
+
+                              </li>
+
+                              <li class="">
+
+                                  <a class="nav-link" href="languages.index">Languages</a>
+
+                              </li>
+
+                          </ul>
+
+                      </li> -->
+
+                      <!-- @endif
+
+
+
+                      @if(Auth::user()->user_type == 'admin' || in_array('9', json_decode(Auth::user()->staff->role->permissions)))
+
+                       -->
+                      <li class="{{areActiveRoutes('blogs')}}" *ngIf="hasPermission(9) || userType == 'admin'">
+
+                          <a class="nav-link" href="/blogs"><i class="fa fa-list"></i> Blogs</a>
+
+                      </li>
+
+                      <li *ngIf="hasPermission(9) || userType == 'admin'">
+
+                          <a href="#">
+
+                              <i class="fa fa-desktop"></i>
+
+                              <span class="menu-title">CMS</span>
+
+                              <i class="arrow"></i>
+
+                          </a>
+
+
+                          <ul class="collapse">
+
+                              <li class="{{areActiveRoutes('cms-category')}}">
+
+                                  <a class="nav-link" href="/cms-category">CMS Category</a>
+
+                              </li>
+
+                              <li class="{{areActiveRoutes('cms-subcategory')}}">
+
+                                  <a class="nav-link" href="/cms-subcategory">CMS SubCategory</a>
+
+                              </li>
+
+                              <li class="{{areActiveRoutes('cms-subsubcategory')}}">
+
+                                  <a class="nav-link" href="/cms-subsubcategory">CMS Sub SubCategory</a>
+
+                              </li>
+                          </ul>
+
+                      </li>
+
+                      <li>
+
+                          <a href="#">
+
+                              <i class="fa fa-desktop"></i>
+
+                              <span class="menu-title">Frontend Settings</span>
+
+                              <i class="arrow"></i>
+
+                          </a>
+
+                          <ul class="collapse">
+
+                              <li class="">
+
+                                  <a class="nav-link" href="/frontend_settings">Home</a>
+
+                              </li>
+
+                              <li>
+
+                                  <a href="#">
+
+                                      <span class="menu-title">Policy Pages</span>
+
+                                      <i class="arrow"></i>
+
+                                  </a>
+                                  <ul class="collapse">
+                                      <li class="">
+
+                                          <a class="nav-link" href="/policy/about_us">About Us</a>
+
+                                      </li>
+
+                                      <li class="">
+
+                                          <a class="nav-link" href="/policy/secure_payment">Secure Payment</a>
+
+                                      </li>
+
+                                      <li class="">
+
+                                          <a class="nav-link" href="/policy/seller_policy">Seller Policy</a>
+
+                                      </li>
+
+                                      <li class="">
+
+                                          <a class="nav-link" href="/policy/return_policy">Return Policy</a>
+
+                                      </li>
+
+                                      <li class="">
+
+                                          <a class="nav-link" href="/policy/support_policy">Support Policy</a>
+
+                                      </li>
+
+                                      <li class="">
+
+                                          <a class="nav-link" href="/policy/terms">Terms & Conditions</a>
+
+                                      </li>
+
+                                      <li class="">
+
+                                          <a class="nav-link" href="/policy/privacy_policy">Privacy Policy</a>
+
+                                      </li>
+
+                                  </ul>
+
+
+
+                              </li>
+
+                              <!-- <li class="">
+
+                                  <a class="nav-link" href="">Custom Pages</a>
+
+                              </li> -->
+
+                              <!-- <li class="">
+
+                                  <a class="nav-link" href="">Useful Link</a>
+
+                              </li> -->
+
+                              <!-- <li class="">
+
+                                  <a class="nav-link" href="">General Settings</a>
+
+                              </li>
+
+                              <li class="">
+
+                                  <a class="nav-link" href="">Logo Settings</a>
+
+                              </li>
+
+                              <li class="">
+
+                                  <a class="nav-link" href="">Color Settings</a>
+
+                              </li> -->
+
+                          </ul>
+
+                      </li>
+
+                      <!-- @endif
+
+
+
+                      @if(Auth::user()->user_type == 'admin' || in_array('12', json_decode(Auth::user()->staff->role->permissions))) -->
+
+                      <!-- <li *ngIf="hasPermission(12) || userType == 'admin'">
+
+                          <a href="#">
+
+                              <i class="fa fa-gear"></i>
+
+                              <span class="menu-title">E-commerce Setup</span>
+
+                              <i class="arrow"></i>
+
+                          </a>
+                          <ul class="collapse">
+
+                              <li class="">
+
+                                  <a class="nav-link" href="attributes.index">Attribute</a>
+
+                              </li>
+
+                              <li class="">
+
+                                  <a class="nav-link" href="coupon.index">Coupon</a>
+
+                              </li>
+
+                              <li>
+
+                                      <a class="nav-link" href="pick_up_points.index">Pickup Point</a>
+
+
+                              </li>
+
+                              <li>
+
+                                      <a class="nav-link" href="shipping_configuration.index">Shipping Configuration</a>
+
+
+                              </li>
+
+                              <li>
+
+
+                                      <a class="nav-link" href="countries.index">Shipping Countries</a>
+
+                              </li>
+
+                          </ul>
+
+                      </li> -->
+<!--
+                      @endif
+
+
+
+                      @if (\App\Addon::where('unique_identifier', 'affiliate_system')->first() != null) -->
+
+                          <!-- <li>
+
+                              <a href="#">
+
+                                  <i class="fa fa-link"></i>
+
+                                  <span class="menu-title">Affiliate System</span>
+
+                                  <i class="arrow"></i>
+
+                              </a>
+
+
+                              <ul class="collapse">
+
+                                  <li class="">
+
+                                      <a class="nav-link" href="affiliate.configs">Affiliate Configurations</a>
+
+                                  </li>
+
+                                  <li class="">
+
+                                      <a class="nav-link" href="affiliate.index">Affiliate Options</a>
+
+                                  </li>
+
+                                  <li class="">
+
+                                      <a class="nav-link" href="affiliate.users">Affiliate Users</a>
+
+                                  </li>
+
+                                  <li class="">
+
+                                      <a class="nav-link" href="refferals.users">Refferal Users</a>
+
+                                  </li>
+
+                                  <li class="">
+
+                                      <a class="nav-link" href="affiliate.withdraw_requests">Affiliate Withdraw Request</a>
+
+                                  </li>
+
+
+
+                              </ul>
+
+                          </li> -->
+
+                      <!-- @endif
+
+
+
+                      @if (\App\Addon::where('unique_identifier', 'offline_payment')->first() != null) -->
+
+                          <!-- <li>
+
+                              <a href="#">
+
+                                  <i class="fa fa-bank"></i>
+
+                                  <span class="menu-title">Offline Payment System</span>
+
+                                  <i class="arrow"></i>
+
+                              </a>
+
+
+                              <ul class="collapse">
+
+                                  <li class="">
+
+                                      <a class="nav-link" href="">Manual Payment Methods</a>
+
+                                  </li>
+
+                                  <li class="">
+
+                                      <a class="nav-link" href="">Offline Wallet Rechage</a>
+
+                                  </li>
+
+                                  <li class="">
+
+                                      <a class="nav-link" href="">Offline Seller Package Payment</a>
+
+                                  </li>
+
+                                  <li class="">
+
+                                      <a class="nav-link" href="">Offline Customer Package Payment</a>
+
+                                  </li>
+
+                              </ul>
+
+                          </li> -->
+
+                      <!-- @endif
+
+
+
+                      @if (\App\Addon::where('unique_identifier', 'paytm')->first() != null)
+
+                          <li>
+
+                              <a href="#">
+
+                                  <i class="fa fa-mobile"></i>
+
+                                  <span class="menu-title">Paytm Payment Gateway</span>
+
+                                  <i class="arrow"></i>
+
+                              </a>
+
+
+                              <ul class="collapse">
+
+                                  <li class="{{ areActiveRoutes(['paytm.index'])}}">
+
+                                      <a class="nav-link" href="paytm.index">Set Paytm Credentials</a>
+
+                                  </li>
+
+                              </ul>
+
+                          </li>
+
+                      @endif -->
+
+
+<!--
+                      @if (\App\Addon::where('unique_identifier', 'club_point')->first() != null)
+
+                          <li>
+
+                              <a href="#">
+
+                                  <i class="fa fa-btc"></i>
+
+                                  <span class="menu-title">Club Point System</span>
+
+                                  <i class="arrow"></i>
+
+                              </a>
+
+
+                              <ul class="collapse">
+
+                                  <li class="{{ areActiveRoutes(['club_points.configs'])}}">
+
+                                      <a class="nav-link" href="club_points.configs">Club Point Configurations</a>
+
+                                  </li>
+
+                                  <li class="{{ areActiveRoutes(['set_product_points', 'product_club_point.edit'])}}">
+
+                                      <a class="nav-link" href="set_product_points">Set Product Point</a>
+
+                                  </li>
+
+                                  <li class="{{ areActiveRoutes(['club_points.index', 'club_point.details'])}}">
+
+                                      <a class="nav-link" href="club_points.index">User Points</a>
+
+                                  </li>
+
+                              </ul>
+
+                          </li>
+
+                      @endif -->
+
+
+
+                      <!-- @if (\App\Addon::where('unique_identifier', 'otp_system')->first() != null) -->
+
+                          <!-- <li>
+
+                              <a href="#">
+
+                                  <i class="fa fa-mobile"></i>
+
+                                  <span class="menu-title">OTP System</span>
+
+                                  <i class="arrow"></i>
+
+                              </a>
+
+                              <ul class="collapse">
+
+                                  <li class="">
+
+                                      <a class="nav-link" href="otp.configconfiguration">OTP Configurations</a>
+
+                                  </li>
+
+                                  <li class="">
+
+                                      <a class="nav-link" href="otp_credentials.index">Set OTP Credentials</a>
+
+                                  </li>
+
+                              </ul>
+
+                          </li> -->
+
+                      <!-- @endif -->
+
+
+
+                      <!-- @if(Auth::user()->user_type == 'admin' || in_array('13', json_decode(Auth::user()->staff->role->permissions)))
+
+                          @php
+
+                              $support_ticket = DB::table('tickets')
+
+                                          ->where('viewed', 0)
+
+                                          ->select('id')
+
+                                          ->count();
+
+                          @endphp -->
+
+                      <!-- <li class="" *ngIf="hasPermission(13) || userType == 'admin'">
+
+                          <a class="nav-link" href="/support-ticket">
+
+                              <i class="fa fa-support"></i>
+
+                              <span class="menu-title">Support Ticket
+                                @if($support_ticket > 0)<span class="pull-right badge badge-info">{{ $support_ticket }}</span>@endif
+                              </span>
+
+                          </a>
+
+                      </li> -->
+
+                      <!-- @endif -->
+
+
+
+                      <!-- @if(Auth::user()->user_type == 'admin' || in_array('11', json_decode(Auth::user()->staff->role->permissions))) -->
+
+                      <li class="" *ngIf="hasPermission(11) || userType == 'admin'">
+
+                          <a class="nav-link" href="">
+
+                              <i class="fa fa-search"></i>
+
+                              <span class="menu-title">SEO Setting</span>
+
+                          </a>
+
+                      </li>
+
+                      <!-- @endif -->
+
+
+
+                      <!-- @if(Auth::user()->user_type == 'admin' || in_array('10', json_decode(Auth::user()->staff->role->permissions))) -->
+
+                      <li *ngIf="hasPermission(10) || userType == 'admin'">
+
+                          <a href="#">
+
+                              <i class="fa fa-user"></i>
+
+                              <span class="menu-title">Staffs</span>
+
+                              <i class="arrow"></i>
+
+                          </a>
+
+
+                          <ul class="collapse">
+
+                              <li class="">
+
+                                  <a class="nav-link" href="/staff">All staffs</a>
+
+                              </li>
+
+                              <li class="">
+
+                                  <a class="nav-link" href="/roles">Staff permissions</a>
+
+                              </li>
+
+                          </ul>
+
+                      </li>
+
+                      <!-- @endif -->
+
+                      <!-- Coupon Management -->
+                      <li class="{{areActiveRoutes('coupons')}}" *ngIf="hasPermission(12) || userType == 'admin'">
+                          <a class="nav-link" routerLink="/coupons">
+                              <i class="fa fa-ticket"></i>
+                              <span class="menu-title">Coupons</span>
+                          </a>
+                      </li>
+
+                      <!-- @if(Auth::user()->user_type == 'admin' || in_array('15', json_decode(Auth::user()->staff->role->permissions)))
+
+                         <li class="{{ areActiveRoutes(['addons.index', 'addons.create'])}}" *ngIf="hasPermission(15)">
+
+                              <a class="nav-link" href="{{ route('addons.index') }}">
+
+                                  <i class="fa fa-wrench"></i>
+
+                                  <span class="menu-title">Addon Manager</span>
+
+                              </a>
+
+                          </li>
+
+                      @endif -->
+
+
+
+                        </ul>
+
+              </div>
+
+          </div>
+
+      </div>
+
+      <!--================================-->
+
+      <!--End menu-->
+
+
+
+  </div>
+
+</nav>
+

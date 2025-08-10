@@ -1,0 +1,51 @@
+<div class="panel">
+  <div class="panel-heading">
+      <h3 class="panel-title">Slider Information</h3>
+  </div>
+
+  <!--Horizontal Form-->
+  <!--===================================================-->
+  <form class="form-horizontal" method="POST" #sliderAdd="ngForm" (ngSubmit)="saveSlider(formData)">
+      <div class="panel-body">
+        <div class="form-group">
+              <label class="col-sm-3" for="url">Title</label>
+              <div class="col-sm-9">
+                  <input type="text" id="title" name="title" placeholder="" class="form-control" [(ngModel)]="this.formData.title">
+              </div>
+          </div>
+          <div class="form-group">
+              <label class="col-sm-3" for="url">Sub-Title</label>
+              <div class="col-sm-9">
+                  <input type="text" id="subtitle" name="subtitle" placeholder="" class="form-control" [(ngModel)]="this.formData.subtitle">
+              </div>
+          </div>
+          <div class="form-group">
+              <label class="col-sm-3" for="url">URL</label>
+              <div class="col-sm-9">
+                  <input type="text" id="link" name="link" placeholder="http://example.com/" class="form-control" [(ngModel)]="this.formData.link">
+              </div>
+          </div>
+          <div class="form-group">
+              <div class="col-sm-3">
+                  <label class="control-label">Slider Images</label>
+                  <strong>(850px*315px)</strong>
+              </div>
+              <div class="col-sm-9">
+                <input type="file" name="photos" class="form-control" (change)="onImageSelected($event)">
+                <div *ngIf="imagePreview">
+                  <img [src]="imagePreview" alt="Image Preview" width="100">
+                </div>
+                <div *ngIf="formData.photo && !imagePreview">
+                  <img [src]="imageUrl+formData.photo" alt="Image Preview" width="100">
+                </div>
+              </div>
+          </div>
+      </div>
+      <div class="panel-footer text-right">
+          <button class="btn btn-purple" type="submit">Save</button>
+      </div>
+  </form>
+  <!--===================================================-->
+  <!--End Horizontal Form-->
+
+</div>

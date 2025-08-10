@@ -1,0 +1,417 @@
+<div>
+  <h1 class="page-header text-overflow">Add New Product</h1>
+</div>
+<div class="row">
+<div class="col-lg-8 col-lg-offset-2">
+  <form class="form form-horizontal" method="post" #prdForm="ngForm" name="addProductForm" (ngSubmit)="prdForm.valid && saveProduct(formData)">
+    <div class="panel">
+      <div class="panel-heading bord-btm">
+        <h3 class="panel-title">Product Information</h3>
+      </div>
+      <div class="panel-body">
+        <div class="form-group">
+          <label class="col-lg-2 control-label">Product Name</label>
+          <div class="col-lg-7">
+            <input type="text" class="form-control" name="name" [(ngModel)]="formData.name" #name="ngModel"
+            required placeholder="Product Name">
+              <div class="text-danger" *ngIf="prdForm.submitted && name.errors?.['required']">
+                  Name is required
+              </div>
+          </div>
+        </div>
+        <div class="form-group" *ngIf="editFlag">
+          <label class="col-lg-2 control-label">Slug</label>
+          <div class="col-lg-7">
+            <input type="text" class="form-control" name="slug" [(ngModel)]="formData.slug" #slug="ngModel">
+              <!-- <div class="text-danger" *ngIf="prdForm.submitted && name.errors?.['required']">
+                  Name is required
+              </div> -->
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="col-lg-2 control-label">Category</label>
+          <div class="col-lg-7">
+            <select class="form-control" name="category_id" #category_id="ngModel" required (change)="getSubCategoryByCat($event)" [(ngModel)]="formData.category_id">
+              <option value="">Select</option>
+                <option *ngFor="let cat of categoryList" value="{{cat.category_id}}">{{cat.name}}</option>
+            </select>
+            <div class="text-danger" *ngIf="prdForm.submitted && category_id.errors?.['required']">
+              Category is required
+          </div>
+          </div>
+        </div>
+        <div class="form-group" id="subcategory">
+          <label class="col-lg-2 control-label">Subcategory</label>
+          <div class="col-lg-7">
+            <select class="form-control" name="subcategory_id" #subcategory_id="ngModel" required (change)="getSubSubCategoryByCat($event)" [(ngModel)]="formData.subcategory_id">
+                <option value="">Select</option>
+                <option *ngFor="let subcat of subCategoryList" value="{{subcat.sub_cat_id}}">{{subcat.name}}</option>
+            </select>
+            <div class="text-danger" *ngIf="prdForm.submitted && subcategory_id.errors?.['required']">
+              Sub Category is required
+          </div>
+          </div>
+        </div>
+        <div class="form-group" id="subsubcategory">
+          <label class="col-lg-2 control-label">Sub Subcategory</label>
+          <div class="col-lg-7">
+            <select class="form-control" name="subsubcategory_id" [(ngModel)]="formData.subsubcategory_id">
+                <option value="">Select</option>
+                <option *ngFor="let subsubcat of subsubCategoryList" value="{{subsubcat.sub_sub_cat_id}}">{{subsubcat.name}}</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" id="brand">
+          <label class="col-lg-2 control-label">Brand</label>
+          <div class="col-lg-7">
+            <select class="form-control" name="brand_id" id="brand_id" [(ngModel)]="formData.brand_id">
+              <option value="">Select Brand</option>
+                <option *ngFor="let brand of brandList" value="{{brand.brand_id}}">{{ brand.name }}</option>
+
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="col-lg-2 control-label">Unit</label>
+          <div class="col-lg-7">
+            <input type="text" class="form-control" name="unit" #unit="ngModel" placeholder="Unit (e.g. KG, Pc etc)" [(ngModel)]="formData.unit" required>
+            <div class="text-danger" *ngIf="prdForm.submitted && unit.errors?.['required']">
+              Unit is required
+          </div>
+          </div>
+        </div>
+                  <div class="form-group">
+          <label class="col-lg-2 control-label">Minimum Qty</label>
+          <div class="col-lg-7">
+            <input type="number" class="form-control" name="min_qty" #min_qty="ngModel" value="1" min="1" required [(ngModel)]="formData.min_qty">
+            <div class="text-danger" *ngIf="prdForm.submitted && min_qty.errors?.['required']">
+            Minimum qty is required
+        </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="col-lg-2 control-label">Tags (comma separated)</label>
+          <div class="col-lg-7">
+            <input type="text" class="form-control" name="tags" placeholder="Type to add a tag" [(ngModel)]="formData.tags">
+          </div>
+        </div>
+         <div class="form-group">
+          <label class="col-lg-2 control-label">SKU</label>
+          <div class="col-lg-7">
+            <input type="text" class="form-control" #sku="ngModel" name="sku" [(ngModel)]="formData.sku" required>
+            <div class="text-danger" *ngIf="prdForm.submitted && sku.errors?.['required']">
+            Sku is required
+          </div>
+          </div>
+        </div>
+        <!-- @php
+            $pos_addon = \App\Addon::where('unique_identifier', 'pos_system')->first();
+        @endphp
+        @if ($pos_addon != null && $pos_addon->activated == 1) -->
+          <!-- <div class="form-group">
+            <label class="col-lg-2 control-label">Barcode</label>
+            <div class="col-lg-7">
+              <input type="text" class="form-control" name="barcode" [(ngModel)]="formData.barcode" placeholder="Barcode">
+            </div>
+          </div> -->
+        <!-- @endif
+
+        @php
+            $refund_request_addon = \App\Addon::where('unique_identifier', 'refund_request')->first();
+        @endphp
+        @if ($refund_request_addon != null && $refund_request_addon->activated == 1) -->
+          <!-- <div class="form-group">
+            <label class="col-lg-2 control-label">Refundable</label>
+            <div class="col-lg-7">
+              <label class="switch" style="margin-top:5px;">
+                <input type="checkbox" name="refundable" checked>
+                              <span class="slider round"></span></label>
+            </div>
+          </div> -->
+        <!-- @endif -->
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-heading bord-btm">
+        <h3 class="panel-title">Product Images</h3>
+      </div>
+      <div class="panel-body">
+        <div class="form-group">
+          <label class="col-lg-2 control-label">Gallery Images </label>
+          <div class="col-lg-7">
+            <input type="file" (change)="onFileSelected($event)" accept="image/*" class="form-control mb-2" />
+            <!-- <div id="photos">
+            </div> -->
+            <div class="row mt-3">
+              <!-- Preview Section -->
+              <div *ngFor="let img of imagePreviews; let i = index" class="col-md-3 mb-2">
+                <div class="card">
+                  <img [src]="img" class="card-img-top" height="100" width="100" [alt]="'Image preview ' + (i + 1)" />
+                  <div class="card-body">
+                    <button class="btn btn-danger" (click)="removeImage(i)">Remove</button>
+                  </div>
+                </div>
+              </div>
+
+              <div *ngFor="let image of editPhotos; let i = index" class="col-md-3 mb-2">
+                <div class="card">
+                  <img [src]="imageUrl+image" class="card-img-top" height="100" width="100" [alt]="'Image preview ' + (i + 1)" />
+                  <button class="btn btn-danger" (click)="removeEditImage(i)">Remove</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-heading bord-btm">
+        <h3 class="panel-title">Product Videos</h3>
+      </div>
+      <div class="panel-body">
+        <div class="form-group">
+          <label class="col-lg-2 control-label">Video Provider</label>
+          <div class="col-lg-7">
+            <select class="form-control" name="video_provider" id="video_provider" [(ngModel)]="formData.video_provider">
+              <option value="youtube">Youtube</option>
+              <option value="dailymotion">Dailymotion</option>
+              <option value="vimeo">Vimeo</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="col-lg-2 control-label">Video Link</label>
+          <div class="col-lg-7">
+            <input type="text" class="form-control" name="video_link" placeholder="Video Link" [(ngModel)]="formData.video_link">
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- <div class="panel">
+      <div class="panel-heading bord-btm">
+        <h3 class="panel-title">Product Variation</h3>
+      </div>
+      <div class="panel-body">
+        <div class="form-group">
+          <div class="col-lg-2">
+            <input type="text" class="form-control" value="Colors" disabled>
+          </div>
+          <div class="col-lg-7">
+            <select class="form-control color-var-select" name="colors[]" id="colors" multiple disabled>
+              @foreach (\App\Color::orderBy('name', 'asc')->get() as $key => $color)
+                <option value="{{ $color->code }}">{{ $color->name }}</option>
+              @endforeach
+            </select>
+          </div>
+          <div class="col-lg-2">
+            <label class="switch" style="margin-top:5px;">
+              <input value="1" type="checkbox" name="colors_active">
+              <span class="slider round"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="col-lg-2">
+            <input type="text" class="form-control" value="Attributes" disabled>
+          </div>
+                    <div class="col-lg-7">
+                        <select name="choice_attributes[]" id="choice_attributes" class="form-control demo-select2" multiple data-placeholder="Choose Attributes">
+              @foreach (\App\Attribute::all() as $key => $attribute)
+                <option value="{{ $attribute->id }}">{{ $attribute->name }}</option>
+              @endforeach
+                        </select>
+                    </div>
+                </div>
+
+        <div>
+          <p>Choose the attributes of this product and then input values of each attribute</p>
+          <br>
+        </div>
+
+        <div class="customer_choice_options" id="customer_choice_options">
+
+        </div>
+      </div>
+    </div> -->
+    <div class="panel">
+      <div class="panel-heading bord-btm">
+        <h3 class="panel-title">Product price + stock</h3>
+      </div>
+      <div class="panel-body">
+        <div class="form-group">
+          <label class="col-lg-2 control-label">Unit price</label>
+          <div class="col-lg-7">
+            <input type="number" min="0" value="0" step="0.01" placeholder="Unit price" #unit_price="ngModel" name="unit_price" class="form-control" [(ngModel)]="formData.unit_price" required>
+            <div class="text-danger" *ngIf="prdForm.submitted && unit_price.errors?.['required']">
+              Unit price is required
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="col-lg-2 control-label">Purchase price</label>
+          <div class="col-lg-7">
+            <input type="number"  value="0" placeholder="Purchase price" name="purchase_price" [(ngModel)]="formData.purchase_price" class="form-control">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="col-lg-2 control-label">Tax</label>
+          <div class="col-lg-7">
+            <input type="number" min="0" value="0" step="0.01" placeholder="Tax" name="tax" [(ngModel)]="formData.tax" class="form-control">
+            <!-- <div class="text-danger" *ngIf="prdForm.submitted && tax.errors?.['required']">
+              Tax is required
+            </div> -->
+          </div>
+          <div class="col-lg-1">
+            <select class="form-control" name="tax_type" [(ngModel)]="formData.tax_type">
+              <option value="amount">Flat</option>
+              <option value="percent">Percent</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="col-lg-2 control-label">Discount</label>
+          <div class="col-lg-7">
+            <input type="number" min="0" value="0" step="0.01" placeholder="Discount" #discount="ngModel" name="discount" [(ngModel)]="formData.discount" class="form-control" (change)="getDiscountPrice($event,formData)" required>
+            <div class="text-danger" *ngIf="prdForm.submitted && discount.errors?.['required']">
+              Discount is required
+            </div>
+          </div>
+          <div class="col-lg-1">
+            <select class="form-control" name="discount_type" [(ngModel)]="formData.discount_type">
+              <option value="amount">Flat</option>
+              <option value="percent">Percent</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" id="quantity">
+          <label class="col-lg-2 control-label">Quantity</label>
+          <div class="col-lg-7">
+            <input type="number" min="0" value="0" step="1" placeholder="Quantity" #current_stock="ngModel" name="current_stock" class="form-control" [(ngModel)]="formData.current_stock" required>
+            <div class="text-danger" *ngIf="prdForm.submitted && current_stock.errors?.['required']">
+              Current Stock is required
+            </div>
+          </div>
+        </div>
+        <br>
+        <!-- <div class="sku_combination" id="sku_combination">
+
+        </div> -->
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-heading bord-btm">
+        <h3 class="panel-title">Product Description</h3>
+      </div>
+      <div class="panel-body">
+        <div class="form-group">
+          <label class="col-lg-2 control-label">Description</label>
+          <div class="col-lg-9">
+            <!-- <textarea class="editor" name="description" [(ngModel)]="formData.description"></textarea> -->
+            <ckeditor name="description" [(ngModel)]="formData.description" [editor]="Editor"></ckeditor>
+          </div>
+        </div>
+      </div>
+    </div>
+              <div class="panel">
+          <div class="panel-heading bord-btm">
+            <h3 class="panel-title">Product Shipping Cost</h3>
+          </div>
+          <div class="panel-body">
+            <div class="row bord-btm">
+              <div class="col-md-2">
+                <div class="panel-heading">
+                  <h3 class="panel-title">Free Shipping</h3>
+                </div>
+              </div>
+              <div class="col-md-10">
+                <div class="form-group">
+                  <label class="col-lg-2 control-label">Status</label>
+                  <div class="col-lg-7">
+                    <label class="switch" style="margin-top:5px;">
+                      <input type="radio" name="shipping_type" value="free" [(ngModel)]="formData.shipping_type" checked>
+                      <span class="slider round"></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-2">
+                <div class="panel-heading">
+                  <h3 class="panel-title">Flat Rate</h3>
+                </div>
+              </div>
+              <div class="col-md-10">
+                <div class="form-group">
+                  <label class="col-lg-2 control-label">Status</label>
+                  <div class="col-lg-7">
+                    <label class="switch" style="margin-top:5px;">
+                      <input type="radio" name="shipping_type" [(ngModel)]="formData.shipping_type" value="flat_rate" checked>
+                      <span class="slider round"></span>
+                    </label>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="col-lg-2 control-label">Shipping cost</label>
+                  <div class="col-lg-7">
+                    <input type="number" min="0" value="0" step="0.01" placeholder="Shipping cost" name="shipping_cost" [(ngModel)]="formData.shipping_cost" class="form-control">
+                    <!-- <div class="text-danger" *ngIf="prdForm.submitted && shipping_cost.errors?.['required']">
+                      Shipping cost is required
+                    </div> -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+    <div class="panel">
+      <div class="panel-heading bord-btm">
+        <h3 class="panel-title">PDF Specification</h3>
+      </div>
+      <div class="panel-body">
+        <div class="form-group">
+          <label class="col-lg-2 control-label">PDF Specification</label>
+          <div class="col-lg-7">
+            <input type="file" class="form-control" placeholder="PDF" name="pdf" (change)="onPdfFileSelected($event)" accept="application/pdf">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-heading bord-btm">
+        <h3 class="panel-title">SEO Meta Tags</h3>
+      </div>
+      <div class="panel-body">
+        <div class="form-group">
+          <label class="col-lg-2 control-label">Meta Title</label>
+          <div class="col-lg-7">
+            <input type="text" class="form-control" name="meta_title" placeholder="Meta Title" [(ngModel)]="formData.meta_title">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="col-lg-2 control-label">Description</label>
+          <div class="col-lg-7">
+            <textarea name="meta_description" [(ngModel)]="formData.meta_description" rows="8" class="form-control"></textarea>
+          </div>
+        </div>
+        <!-- <div class="form-group">
+          <label class="col-lg-2 control-label">Meta Image</label>
+          <div class="col-lg-7">
+            <input type="file" (change)="onFileSelectedV2($event)" accept="image/*">
+            <div *ngIf="imagePreview">
+              <img [src]="imagePreview" alt="Image Preview" width="100">
+            </div>
+            <div *ngIf="formData.meta_img">
+              <img [src]="imageUrl+formData.meta_img" alt="Image Preview" width="100">
+            </div>
+          </div>
+        </div> -->
+      </div>
+    </div>
+    <div class="mar-all text-right">
+      <button type="submit" class="btn btn-info">Save</button>
+    </div>
+  </form>
+</div>
+</div>

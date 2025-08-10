@@ -1,0 +1,61 @@
+<div class="col-lg-10">
+  <div class="panel">
+      <div class="panel-heading">
+          <h3 class="panel-title">Question Information</h3>
+      </div>
+      <form class="form-horizontal" #questForm="ngForm" name="EditQuestionForm" (ngSubmit)="saveQuestion(formData)">
+          <div class="panel-body">
+              <div class="form-group">
+                  <label class="col-sm-2 control-label" for="name">Product</label>
+                  <div class="col-sm-10">
+                   <a href="{{frontUrl}}product/{{productList?.slug}}" target="_blank">
+                    {{ productList?.name }}
+                  </a>
+                  <span *ngIf="questionList?.viewed == 0" class="badge badge-success">New</span>
+                  </div>
+                  </div>
+
+                  <div class="form-group">
+                  <label class="col-sm-2 control-label" for="name">Author Name</label>
+                  <div class="col-sm-10">
+                  <!-- <?php if( $question->user != ""){ ?> -->
+                      <input type="text" placeholder="Name" name="name" class="form-control" value="{{questionList?.name ? questionList?.name : userList?.name ? userList?.name :'Anonymous'}}" readonly="readonly">
+                      <!-- <input *ngIf="userList" type="text" placeholder="Name" class="form-control"  value="{{userList?.name}}{{userList?.email}}" readonly="readonly"> -->
+                  <!-- <?php } else { ?> -->
+                  <!-- <?php } ?>  -->
+                  </div>
+              </div>
+
+              <div class="form-group">
+                  <label class="col-sm-2 control-label">Question</label>
+                  <div class="col-sm-10">
+                      <textarea name="question" rows="8" class="form-control" [(ngModel)]="formData.questions"></textarea>
+                  </div>
+              </div>
+
+              <div class="form-group">
+                  <label class="col-sm-2 control-label">Answer</label>
+                  <div class="col-sm-10">
+                      <textarea name="answer" rows="8" class="form-control" [(ngModel)]="formData.answers">
+
+                      </textarea>
+                  </div>
+              </div>
+
+              <div class="form-group">
+                  <label class="col-sm-2 control-label">Status</label>
+                  <div class="col-sm-10">
+                     <select name="status" [(ngModel)]="formData.status">
+                       <option value="1">Publish</option>
+                       <option value="0">Inactive</option>
+                     </select>
+                  </div>
+              </div>
+
+          </div>
+          <div class="panel-footer text-right">
+              <button class="btn btn-purple" type="submit">Save</button>
+          </div>
+      </form>
+  </div>
+</div>

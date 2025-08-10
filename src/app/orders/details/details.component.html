@@ -1,0 +1,241 @@
+<div class="panel">
+  <div class="panel-body">
+    <div class="invoice-masthead">
+      <div class="invoice-text">
+        <h3 class="h1 text-thin mar-no text-primary">Order Details</h3>
+      </div>
+    </div>
+        <div class="row">
+          <div class="col-lg-4" *ngIf="orderData?.order?.p_mode == 1 || orderData?.order?.p_mode == 2">
+            <label>Payment Mode</label>
+            <select class="form-control" name="p_mode" (change)="changePaymentMode($event)">
+              <option value="undefined">Select</option>
+                <option value="3" [selected]="orderData?.order?.p_mode === 3">COD</option>
+            </select>
+        </div>
+            <div class="col-lg-4">
+                <label>Payment Status</label>
+                <select class="form-control" name="payment_status" (change)="changePaymentStatus($event)">
+                  <option value="undefined">Select</option>
+                    <option value="paid" [selected]="orderData?.orderDetail[0]?.payment_status == 'paid'">Paid</option>
+                    <option value="unpaid" [selected]="orderData?.orderDetail[0]?.payment_status == 'unpaid'">Unpaid</option>
+                </select>
+            </div>
+            <div class="col-lg-4">
+                <label>Delivery Status</label>
+                <select class="form-control" name="delivery_status" (change)="changeDeliveryStatus($event)">
+                  <option value="undefined">Select</option>
+                    <option value="pending" [selected]="orderData?.orderDetail[0]?.delivery_status== 'pending'">Pending</option>
+                    <option value="on_review" [selected]="orderData?.orderDetail[0]?.delivery_status== 'on_review'">On review</option>
+                    <option value="in_transit" [selected]="orderData?.orderDetail[0]?.delivery_status== 'in_transit'">In transit</option>
+                    <option value="delivered" [selected]="orderData?.orderDetail[0]?.delivery_status== 'delivered'">Delivered</option>
+                    <option value="cancel" [selected]="orderData?.orderDetail[0]?.delivery_status== 'cancel'">Cancel</option>
+                </select>
+            </div>
+        </div>
+        <hr>
+    <div class="invoice-bill row">
+      <div class="col-sm-6 text-xs-center">
+        <address>
+            <strong class="text-main">
+              {{ orderData?.order?.paredAddress?.name }}
+            </strong><br>
+                     {{ orderData?.order?.paredAddress?.email }}<br>
+                     {{ orderData?.order?.paredAddress?.alt_number ? orderData.order.paredAddress.alt_number : '' }}
+                     {{ orderData?.order?.paredAddress?.alt_number && orderData?.userDetail?.phone ? ', ' : '' }}
+                     {{ orderData?.userDetail?.phone ? orderData.userDetail.phone : '' }}
+                     <br>
+             {{ orderData?.order?.paredAddress?.address }}, {{ orderData?.order?.paredAddress?.city }}, {{ orderData?.order?.paredAddress?.postal_code }}<br>
+                     {{ orderData?.order?.paredAddress?.country }}<br/>
+                     <b>GSTIN:</b> {{orderData?.order?.cust_gst_num ? orderData?.order?.cust_gst_num : 'N/A'}}
+                </address>
+      </div>
+      <div class="col-sm-6 text-xs-center">
+        <table class="invoice-details">
+        <tbody>
+        <tr>
+          <td class="text-main text-bold">
+            Order #
+          </td>
+          <td class="text-right text-info text-bold">
+            {{ orderData?.order?.code }}
+          </td>
+        </tr>
+        <tr>
+          <td class="text-main text-bold">
+            Order Status
+          </td>
+
+          <td class="text-right">
+
+                            <span *ngIf="orderData?.orderDetail[0]?.delivery_status == 'delivered'" class="badge badge-success">{{ orderData?.orderDetail[0]?.delivery_status}}</span>
+
+                            <span *ngIf="orderData?.orderDetail[0]?.delivery_status != 'delivered'" class="badge badge-info">{{ orderData?.orderDetail[0]?.delivery_status }}</span>
+
+          </td>
+        </tr>
+        <tr>
+          <td class="text-main text-bold">
+            Order Date
+          </td>
+          <td class="text-right">
+           {{formatMongoDate(orderData?.order?.created_at)}}
+          </td>
+        </tr>
+                <tr>
+          <td class="text-main text-bold">
+            Total amount
+          </td>
+          <td class="text-right">
+              <!-- {{formatPrice(sumOfPrices(orderData?.orderDetail,'price') + orderData?.order?.cod_charges)}} -->
+              {{formatPrice(sumOfPrices(orderData?.orderDetail,'price') + orderData?.order?.cod_charges - orderData?.order?.full_with_discount + sumOfPrices(orderData?.orderDetail,'shipping'))}}
+          </td>
+        </tr>
+                <tr>
+          <td class="text-main text-bold">
+            Payment method
+          </td>
+          <td class="text-right">
+              {{orderData?.order?.payment_type}}
+          </td>
+        </tr>
+      <tr>
+                        <td class="text-main text-bold">Payment Status:</td>
+                        <td class="text-right">
+                            {{orderData?.order?.payment_status}}
+                        </td>
+                    </tr>
+        </tbody>
+        </table>
+      </div>
+    </div>
+    <hr class="new-section-sm bord-no">
+    <div class="row">
+      <div class="col-lg-12 table-responsive">
+        <table class="table table-bordered invoice-summary">
+            <thead>
+                <tr class="bg-trans-dark">
+                            <th class="min-col">#</th>
+                            <th width="10%">
+                    Photo
+                  </th>
+                  <th class="text-uppercase">
+                    Description
+                  </th>
+                            <!-- <th class="text-uppercase">
+                    Delivery Type
+                  </th> -->
+                  <th class="min-col text-center text-uppercase">
+                    Qty
+                  </th>
+                  <th class="min-col text-center text-uppercase">
+                    Price
+                  </th>
+                  <th class="min-col text-right text-uppercase">
+                    Total
+                  </th>
+                </tr>
+            </thead>
+            <tbody>
+                            <tr *ngFor="let orddet of orderData.orderDetail;let i=index">
+                                <td>
+                                  {{ i+1 }}
+                                </td>
+                                <td>
+
+                            <a href="{{frontUrl}}product/{{orddet?.products[0]?.slug}}" target="_blank"><img height="50" src="{{imageUrl}}{{orddet?.products[0]?.prd_photos[0]}}"/></a>
+                                </td>
+                      <td>
+                            <strong><a href="{{frontUrl}}product/{{orddet?.products[0]?.slug}}" target="_blank">{{ orddet?.products[0]?.name }}</a></strong>
+                      </td>
+                                <!-- <td>
+                                  {{orddet?.shipping_type}}
+                                </td> -->
+                      <td class="text-center">
+                          {{orddet?.quantity }}
+                      </td>
+                      <td class="text-center">
+                          {{formatPrice(orddet?.price/orddet.quantity - orddet?.tax)}}
+                      </td>
+                                <td class="text-center">
+                          {{formatPrice(orddet?.price - orddet?.tax)}}
+                      </td>
+                    </tr>
+            </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="clearfix">
+      <table class="table invoice-total">
+      <tbody>
+      <tr>
+        <td>
+          <strong>Sub Total :</strong>
+        </td>
+        <td>
+            {{formatPrice(sumOfPrices(orderData?.orderDetail,'price') - sumOfPrices(orderData?.orderDetail,'tax'))}}
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <strong>Tax :</strong>
+        </td>
+        <td>
+          {{formatPrice(sumOfPrices(orderData?.orderDetail,'tax'))}}
+
+        </td>
+      </tr>
+            <tr>
+        <td>
+          <strong>Shipping :</strong>
+        </td>
+        <td>
+          <!-- {{ single_price($order->orderDetails->where('seller_id', $admin_user_id)->sum('shipping')) }} -->
+          {{formatPrice(sumOfPrices(orderData?.orderDetail,'shipping'))}}
+
+        </td>
+      </tr>
+
+
+
+      <tr *ngIf="orderData?.order?.full_with_discount && orderData?.order?.full_with_discount != 0">
+             <td><strong>Full payment Discount</strong></td>
+              <td class="text-right">
+                {{formatPrice(orderData?.order?.full_with_discount)}}
+              </td>
+          </tr>
+      <tr *ngIf="orderData?.order?.p_mode == 3">
+      <td><strong>COD Charges</strong></td>
+              <td class="text-right">
+                  {{formatPrice(orderData?.order?.cod_charges)}}
+              </td>
+          </tr>
+      <tr *ngIf="orderData?.order?.p_mode == 2">
+             <td><strong>Advance Payment :</strong></td>
+              <td class="text-right">
+                {{formatPrice(orderData?.order?.advance_payment)}}
+
+              </td>
+          </tr>
+      <tr *ngIf="orderData?.order?.p_mode == 2">
+             <td><strong>Balanced :</strong></td>
+              <td class="text-right">
+                {{formatPrice(orderData?.order?.rest_payment + sumOfPrices(orderData?.orderDetail,'shipping'))}}
+              </td>
+          </tr>
+      <tr>
+        <td>
+          <strong>TOTAL :</strong>
+        </td>
+        <td class="text-bold h4">
+            {{formatPrice(sumOfPrices(orderData?.orderDetail,'price') + orderData?.order?.cod_charges - orderData?.order?.full_with_discount + sumOfPrices(orderData?.orderDetail,'shipping'))}}
+        </td>
+      </tr>
+      </tbody>
+      </table>
+    </div>
+    <div class="text-right no-print">
+      <a href="javascript:void(0)" class="btn btn-default" (click)="generateInvoice(orderData?.order?.code)"><i class="demo-pli-printer icon-lg"></i></a>
+    </div>
+  </div>
+</div>

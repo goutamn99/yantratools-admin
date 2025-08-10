@@ -1,0 +1,94 @@
+<div class="panel">
+  <div class="panel-heading">
+      <h3 class="panel-title">Orders</h3>
+  </div>
+  <div class="panel-body">
+      <table class="table table-striped" cellspacing="0" width="100%">
+          <thead>
+              <tr>
+                  <th>#</th>
+                  <th>Order Code</th>
+                  <th>Num. of Products</th>
+                  <th>Customer</th>
+                  <th>Amount</th>
+                  <th>Delivery Status</th>
+                  <th>Payment Method</th>
+                  <th>Payment Status</th>
+                  <th width="10%">Options</th>
+              </tr>
+          </thead>
+          <tbody>
+                      <tr *ngFor="let order of ordersList | paginate: { itemsPerPage: 10, currentPage: p,totalItems: total }; let i=index">
+                          <td>
+                              <!-- {{ ($key+1) + ($orders->currentPage() - 1)*$orders->perPage() }} -->
+                                {{i+1}}
+                          </td>
+                          <td>
+                              {{ order.code }}
+                              <span *ngIf="order?.viewed == 0" class="pull-right badge badge-info">New</span>
+                          </td>
+                          <td>
+                              <!-- {{ count($order->orderDetails) }} -->
+                                {{order?.orderDetails?.length}}
+                          </td>
+                          <td>
+                              <!-- @if ($order->user_id != null)
+                                  {{ $order->user->name }}
+                              @else
+                                  Guest ({{ $order->guest_id }})
+                              @endif -->
+                              <span *ngIf="order?.user">
+                                {{order?.user?.name ? order?.user?.name : 'Name not present'}}
+                              </span>
+                          </td>
+                          <td>
+                              <!-- {{ single_price($order->orderDetails->sum('price') + $order->orderDetails->sum('tax')) }} -->
+                                {{formatPrice(order?.totalAmount)}}
+                          </td>
+                          <td>
+                              <!-- @php
+                                  $status = $order->orderDetails->first()->delivery_status;
+                              @endphp
+                              {{ ucfirst(str_replace('_', ' ', $status)) }} -->
+                               {{order?.orderDetails[0]?.delivery_status}}
+                          </td>
+                          <td>
+                              <!-- {{ ucfirst(str_replace('_', ' ', $order->payment_type)) }} -->
+                                {{order?.payment_type}}
+                          </td>
+                          <td>
+                              <span class="badge badge--2 mr-4">
+                                  <!-- @if ($order->orderDetails->first()->payment_status == 'paid') -->
+                                      <i class="bg-green" *ngIf="order?.orderDetails[0]?.payment_status == 'paid'"></i>
+                                      <span *ngIf="order?.orderDetails[0]?.payment_status == 'paid'">Paid</span>
+                                  <!-- @else -->
+                                      <i class="bg-red" *ngIf="order?.orderDetails[0]?.payment_status != 'paid'"></i>
+                                      <span *ngIf="order?.orderDetails[0]?.payment_status != 'paid'">Unpaid</span>
+                                  <!-- @endif -->
+                              </span>
+                          </td>
+                          <td>
+                              <div class="btn-group dropdown">
+                                  <button class="btn btn-primary dropdown-toggle dropdown-toggle-icon" data-toggle="dropdown" type="button">
+                                      Actions <i class="dropdown-caret"></i>
+                                  </button>
+                                  <ul class="dropdown-menu dropdown-menu-right">
+                                      <li><a href="/view/{{order.code}}">View</a></li>
+                                      <li><a href="">Download Invoice</a></li>
+                                      <li><a >Delete</a></li>
+                                  </ul>
+                              </div>
+                          </td>
+                      </tr>
+                  <!-- @endif
+              @endforeach -->
+          </tbody>
+      </table>
+      <div class="clearfix">
+          <div class="pull-right">
+              <!-- {{ $orders->links() }} -->
+              <pagination-controls (pageChange)="onTableDataChange($event)"></pagination-controls>
+          </div>
+      </div>
+  </div>
+</div>

@@ -1,0 +1,97 @@
+<div class="row">
+    <div class="col-lg-8 col-lg-offset-2">
+        <div class="panel">
+            <div class="panel-heading bord-btm">
+                <h3 class="panel-title">Manifest for System Order ID #{{orderData?.order?.shipping_order_id}}</h3>
+            </div>
+
+            <div class="panel-body">
+                <h4 class="mb-3">Order Details</h4>
+                <table class="table table-bordered">
+                    <tbody>
+                        <tr>
+                            <th>Shipment Order ID</th>
+                            <td>{{orderData?.order?.shipping_order_id}}</td>
+                        </tr>
+                        <tr>
+                            <th>Shipping Address</th>
+                            <td>{{ orderData?.order?.paredAddress?.address }}</td>
+                        </tr>
+                        <tr>
+                            <th>Products</th>
+                            <td>
+                                <ul class="list-unstyled">
+                                    <li *ngFor="let product of orderData?.orderDetail">
+                                        {{ product?.products[0]?.name }} (x{{ product?.quantity }})
+                                    </li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Total Amount</th>
+                            <td>
+                               {{formatPrice(orderData?.order?.grand_total)}}
+                            </td>
+                        </tr>
+                        <tr *ngIf="orderData?.order?.p_mode == 3">
+                            <th>COD charges</th>
+                            <td>
+                               {{formatPrice(orderData?.order?.cod_charges)}}
+                            </td>
+                        </tr>
+                        <ng-container *ngIf="orderData?.order?.p_mode==2">
+                        <tr>
+                            <th>Paid Amount</th>
+                            <td>
+                                {{formatPrice(orderData?.order?.advance_payment)}}
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Balanced Amount</th>
+                            <td>
+                                {{formatPrice(orderData?.order?.rest_payment)}}
+                            </td>
+                        </tr>
+                    </ng-container>
+                    </tbody>
+                </table>
+            </div>
+  
+            <form class="form-horizontal" #manifest="ngForm" name="manifestForm" (ngSubmit)="manifest.valid && manifestShipment(formData)">
+                <div class="panel-body">
+                    <div class="form-group">
+                        <label class="col-sm-3 control-label">Shipment Category</label>
+                        <div class="col-sm-9">
+                            <select name="shipment_category" class="form-control" (change)="getShippingRates($event)" [(ngModel)]="formData.shipment_category" required #shipmentCategory="ngModel">
+                                <option value="undefined">Select Category</option>
+                                <option value="b2c">B2C</option>
+                                <option value="b2b">B2B</option>
+                            </select>
+                            <div class="text-danger" *ngIf="manifest.submitted && shipmentCategory.errors?.['required']">
+                                Shipment Category is required
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Courier -->
+                    <div class="form-group">
+                        <label class="col-sm-3 control-label">Courier</label>
+                        <div class="col-sm-9">
+                            <select name="courier_id" class="form-control" [(ngModel)]="formData.courier_id" required #courier="ngModel">
+                                <option *ngFor="let courier of courierList" value="{{courier.courier_id}}">{{courier.courier_name}} Rs.{{courier.total_shipping_charges}}</option>
+                            </select>
+                            <div class="text-danger" *ngIf="manifest.submitted && courier.errors?.['required']">
+                                Courier is required
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+            
+                <!-- Submit Button -->
+                <div class="panel-footer text-right">
+                    <button class="btn btn-purple" type="submit">Manifest Order</button>
+                </div>
+            </form>
+        </div>
+    </div>
+  </div>
+  

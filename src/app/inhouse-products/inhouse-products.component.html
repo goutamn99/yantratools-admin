@@ -1,0 +1,171 @@
+<!-- @if($type != 'Seller') -->
+    <div class="row">
+        <div class="col-lg-12 pull-right">
+            <a href="/add-product" class="btn btn-rounded btn-info pull-right">Add New Product</a>
+        </div>
+    </div>
+<!-- @endif -->
+
+<br>
+
+<div class="panel">
+    <div class="panel-heading bord-btm clearfix pad-all h-100">
+        <h3 class="panel-title pull-left pad-no">Products</h3>
+        <div class="pull-right clearfix">
+            <!-- <form class=""> -->
+                <!-- @if($type == 'Seller')
+                    <div class="box-inline pad-rgt pull-left">
+                        <div class="select" style="min-width: 200px;">
+                            <select class="form-control demo-select2" id="user_id" name="user_id" onchange="sort_products()">
+                                <option value="">All Sellers</option>
+                                @foreach (App\Seller::all() as $key => $seller)
+                                    @if ($seller->user != null && $seller->user->shop != null)
+                                        <option value="{{ $seller->user->id }}" @if ($seller->user->id == $seller_id) selected @endif>{{ $seller->user->shop->name }} ({{ $seller->user->name }})</option>
+                                    @endif
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                @endif -->
+                <div class="box-inline pad-rgt pull-left">
+                    <div class="select" style="min-width: 200px;">
+                        <select class="form-control" name="type" id="type" (change)="selectSearch($event)">
+                            <option value="">Sort by</option>
+                            <option value="rating,desc">Rating (High > Low)</option>
+                            <option value="rating,asc">Rating (Low > High)</option>
+                            <option value="num_of_sale,desc">Num of Sale (High > Low)</option>
+                            <option value="num_of_sale,asc">Num of Sale (Low > High)</option>
+                            <option value="unit_price,desc">Base Price (High > Low)</option>
+                            <option value="unit_price,asc">Base Price (Low > High)</option>
+                            <option value="sku,asc">SKU</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="box-inline pad-rgt pull-left">
+                    <div class="" style="min-width: 200px;">
+                        <input type="text" class="form-control" id="search" name="search" (keydown.enter)="search($event)" placeholder="Type & Enter">
+                    </div>
+                </div>
+            <!-- </form> -->
+        </div>
+    </div>
+
+
+    <div class="panel-body">
+        <table class="table table-striped" cellspacing="0" width="100%">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th width="20%">Name</th>
+                    <!-- @if($type == 'Seller')
+                        <th>Seller Name</th>
+                    @endif -->
+                    <th>URL</th>
+                    <th>Num of Sale</th>
+                    <th>Total Stock</th>
+                    <th>Base Price</th>
+                    <th>Todays Deal</th>
+                    <th>Rating</th>
+                    <th>Published</th>
+                    <!-- <th>Featured</th> -->
+                     <th>Best Selling</th>
+                    <th>Options</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- @foreach($products as $key => $product)
+                <?php
+                $photos = json_decode($product->photos);
+                $firstPhoto = $photos ? ($photos[0] ?? '') : '';
+                ?> -->
+                    <tr *ngFor="let inhouse of inhouseList | paginate: { itemsPerPage: 10, currentPage: p,totalItems: total }; let i=index">
+                        <td>
+                            {{i+1}}
+                        </td>
+                        <td>
+                            <a href="{{frontUrl}}product/{{inhouse.slug}}" target="_blank" class="media-block">
+                                <div class="media-left">
+                        <img loading="lazy"  class="img-md" src="{{imageUrl}}{{inhouse.photos[0]}}" alt="Image">
+                                </div>
+                                <div class="media-body">
+                                  {{inhouse.name}}
+                                </div>
+                            </a>
+                        </td>
+                        <td>
+                         <a href="{{frontUrl}}/product/{{inhouse.slug}}" target="_blank">{{inhouse.slug}}</a>
+                        </td>
+                        <!-- @if($type == 'Seller')
+                            <td>{{ $product->user->name }}</td>
+                        @endif -->
+                        <td>{{inhouse.num_of_sale}} times</td>
+                        <td>
+                            <!-- @php
+                                $qty = 0;
+                                if($product->variant_product){
+                                    foreach ($product->stocks as $key => $stock) {
+                                        $qty += $stock->qty;
+                                    }
+                                }
+                                else{
+                                    $qty = $product->current_stock;
+                                }
+                                echo $qty;
+                            @endphp -->
+                            {{inhouse.current_stock}}
+                        </td>
+                        <td>
+                          <!-- {{ number_format($product->unit_price,2) }} -->
+                            {{formatPrice(inhouse.unit_price)}}
+                        </td>
+                        <td>
+                          <label class="switch">
+                                <input value="{{inhouse.todays_deal}}" type="checkbox" [checked]="inhouse.todays_deal == 1" (change)="updateDeal($event,inhouse.prd_id)">
+                                <span class="slider round"></span>
+                              </label>
+                              </td>
+                        <td>
+                          <!-- {{ $product->rating }} -->
+                            {{inhouse.rating}}
+                        </td>
+                        <td><label class="switch">
+                          <input value="{{inhouse.published}}" type="checkbox" [checked]="inhouse.published == 1" (change)="updatePublished($event,inhouse.prd_id)">
+                          <span class="slider round"></span></label>
+                        <!-- <td><label class="switch">
+                          <input value="{{inhouse.featured}}" type="checkbox" [checked]="inhouse.featured == 1" (change)="updateFeatured($event,inhouse.prd_id)">
+                          <span class="slider round"></span></label>
+                              </td> -->
+                        <td><label class="switch">
+                          <input value="{{inhouse.is_best_selling}}" type="checkbox" [checked]="inhouse.is_best_selling == 1" (change)="updateBestselling($event,inhouse.prd_id)">
+                          <span class="slider round"></span></label>
+                        </td>
+                        <td>
+                            <div class="btn-group dropdown">
+                                <button class="btn btn-primary dropdown-toggle dropdown-toggle-icon" data-toggle="dropdown" type="button">
+                                    Actions <i class="dropdown-caret"></i>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-right">
+                                    <li>
+                                      <!-- <a href="javascript:void(0);" onmouseout="outFunc()" onclick="copyClip('{{ route('product', $product->slug) }}')"> <span class="tooltiptext" id="myTooltip">Copy to clipboard</span></a> -->
+                                    </li>
+                                    <!-- @if ($type == 'Seller')
+                                        <li><a href="{{route('products.seller.edit', encrypt($product->id))}}">Edit</a></li>
+                                    @else -->
+                                        <li><a href="/add-product/{{inhouse.prd_id}}">Edit</a></li>
+                                    <!-- @endif -->
+                                    <li><a href="javascript:void(0)" (click)="deleteProduct(inhouse.prd_id)">Delete</a></li>
+                                    <!-- <li><a href="">Duplicate</a></li> -->
+                                </ul>
+                            </div>
+                        </td>
+                    </tr>
+                <!-- @endforeach -->
+            </tbody>
+        </table>
+        <div class="clearfix">
+            <div class="pull-right">
+              <pagination-controls (pageChange)="onTableDataChange($event)"></pagination-controls>
+            </div>
+        </div>
+    </div>
+</div>

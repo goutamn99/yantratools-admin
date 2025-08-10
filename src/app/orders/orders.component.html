@@ -1,0 +1,161 @@
+<div class="panel">
+  <div class="panel-heading bord-btm clearfix pad-all h-100">
+      <h3 class="panel-title pull-left pad-no">Orders</h3>
+      <div class="pull-right clearfix">
+            <div class="box-inline pad-rgt pull-left">
+                <div class="select" style="min-width: 200px;">
+                    <select class="form-control" name="payment_type" id="payment_type" (change)="onSelectPayment($event)">
+                        <option value="">Filter by Payment Status</option>
+                        <option value="paid" >Paid</option>
+                        <option value="unpaid">Un-Paid</option>
+                    </select>
+                </div>
+            </div>
+            <div class="box-inline pad-rgt pull-left">
+                <div class="select" style="min-width: 200px;">
+                    <select class="form-control" name="delivery_status" id="delivery_status" (change)="onSelectDelivery($event)">
+                        <option value="">Filter by Deliver Status</option>
+                        <option value="pending" >Pending</option>
+                        <option value="on_review">On review</option>
+                        <option value="in_transit">In transit</option>
+                        <option value="delivered">Delivered</option>
+                        <option value="cancle">Cancle</option>
+                    </select>
+                </div>
+            </div>
+            <div class="box-inline pad-rgt pull-left">
+                <div class="" style="min-width: 200px;">
+                    <input (keydown.enter)="selectSearch($event)" type="text" class="form-control" id="search" name="search" placeholder="Type Order code & hit Enter">
+                </div>
+            </div>
+            <div class="box-inline pad-rgt pull-left">
+              <label>Start Date</label>
+              <input type="date" #startDate name="startDate" class="form-control" (change)="getStartDate($event)" value="">
+          </div>
+          <div class="box-inline pad-rgt pull-left">
+            <label>End Date</label>
+            <input type="date" #endDate name="endDate" class="form-control" (change)="getEndDate($event)" value="">
+        </div>
+        <!-- </form> -->
+    </div>
+  </div>
+  <div class="panel-body">
+      <table class="table table-striped" cellspacing="0" width="100%">
+          <thead>
+              <tr>
+                  <th>#</th>
+                  <th>Order Date</th>
+                  <th>Order Code</th>
+                  <th>Num. of Products</th>
+                  <th>Customer</th>
+                  <th>Customer Login Number</th>
+                  <th>Amount</th>
+                  <th>Delivery Status</th>
+                  <th>Payment Method</th>
+                  <th>Payment Type</th>
+                  <th>Payment Status</th>
+                  <th width="10%">Options</th>
+                  <!-- <th width="10%">Shipment Options</th> -->
+              </tr>
+          </thead>
+          <tbody>
+              <!-- @foreach ($orders as $key => $order_id) -->
+                  <!-- @php
+                      $order = \App\Order::find($order_id->id);
+                  @endphp -->
+                  <!-- @if($order != null) -->
+                      <tr *ngFor="let order of ordersList | paginate: { itemsPerPage: 10, currentPage: p,totalItems: total }; let i=index">
+                          <td>
+                              <!-- {{ ($key+1) + ($orders->currentPage() - 1)*$orders->perPage() }} -->
+                                {{i+1}}
+                          </td>
+                          <td>
+                            <!-- {{order.created_at | date: 'dd/MM/yyyy'}} -->
+                            {{formatMongoDate(order?.created_at)}}
+                          </td>
+                          <td>
+                              {{ order.code }}
+                              <span *ngIf="order?.viewed == 0" class="pull-right badge badge-info">New</span>
+                          </td>
+                          <td>
+                              <!-- {{ count($order->orderDetails) }} -->
+                                {{order?.orderDetails?.length}}
+                          </td>
+                          <td>
+                              <!-- @if ($order->user_id != null)
+                                  {{ $order->user->name }}
+                              @else
+                                  Guest ({{ $order->guest_id }})
+                              @endif -->
+                              <span *ngIf="order?.user">
+                                {{order?.shipAdd?.name ? order?.shipAdd?.name : 'Name not present'}}
+                              </span>
+                          </td>
+                          <td>
+                            {{order?.user?.phone ? order?.user?.phone  :''}}
+                          </td>
+                          <td>
+                              <!-- {{ single_price($order->orderDetails->sum('price') + $order->orderDetails->sum('tax')) }} -->
+                                {{formatPrice(order?.totalAmount + order?.cod_charges)}}
+                          </td>
+                          <td>
+                              <!-- @php
+                                  $status = $order->orderDetails->first()->delivery_status;
+                              @endphp
+                              {{ ucfirst(str_replace('_', ' ', $status)) }} -->
+                               {{order?.orderDetails[0]?.delivery_status}}
+                          </td>
+                          <td>
+                              <!-- {{ ucfirst(str_replace('_', ' ', $order->payment_type)) }} -->
+                                {{order?.payment_type}}
+                          </td>
+                          <td>
+                            {{order?.p_mode == 1 ? 'Full Payment' : order?.p_mode == 2 ? 'Advance Payment' : 'Full COD'}}
+                          </td>
+                          <td>
+                              <span class="badge badge--2 mr-4">
+                                  <!-- @if ($order->orderDetails->first()->payment_status == 'paid') -->
+                                      <i class="bg-green" *ngIf="order?.orderDetails[0]?.payment_status == 'paid'"></i>
+                                      <span *ngIf="order?.orderDetails[0]?.payment_status == 'paid'">Paid</span>
+                                  <!-- @else -->
+                                      <i class="bg-red" *ngIf="order?.orderDetails[0]?.payment_status != 'paid'"></i>
+                                      <span *ngIf="order?.orderDetails[0]?.payment_status != 'paid'">Unpaid</span>
+                                  <!-- @endif -->
+                              </span>
+                          </td>
+                          <td>
+                              <div class="btn-group dropdown">
+                                  <button class="btn btn-primary dropdown-toggle dropdown-toggle-icon" data-toggle="dropdown" type="button">
+                                      Actions <i class="dropdown-caret"></i>
+                                  </button>
+                                  <ul class="dropdown-menu dropdown-menu-right">
+                                      <li><a href="/detail/{{order.code}}">View</a></li>
+                                      <li><a href="javascript:void(0)" (click)="generateInvoice(order.code)">Download Invoice</a></li>
+                                      <li><a href="javascript:void(0)" (click)="updateUnread(order.ord_id)">Unread</a></li>
+                                      <li><a href="javascript:void(0)" (click)="deleteOrder(order.ord_id)">Delete</a></li>
+                                  </ul>
+                              </div>
+                          </td>
+                          <td *ngIf="!order.shipping_status">
+                            <div class="btn-group dropdown">
+                                <button class="btn btn-primary dropdown-toggle dropdown-toggle-icon" data-toggle="dropdown" type="button">
+                                    Move to Unshipped <i class="dropdown-caret"></i>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-right">
+                                    <li><a href="javascript:void(0)" href="/create-shipment/{{order.code}}">Create Shipment</a></li>
+                                </ul>
+                            </div>
+                        </td>
+                      </tr>
+                  <!-- @endif
+              @endforeach -->
+          </tbody>
+      </table>
+      <div class="clearfix">
+          <div class="pull-right">
+              <!-- {{ $orders->links() }} -->
+              <pagination-controls (pageChange)="onTableDataChange($event)"></pagination-controls>
+          </div>
+      </div>
+  </div>
+</div>
